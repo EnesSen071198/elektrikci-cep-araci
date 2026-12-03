@@ -1,0 +1,286 @@
+{
+ "sheets": [
+  {
+   "title": "S7 veri tipleri (Siemens)",
+   "source": "Siemens TIA Portal / STEP 7 yardım: Veri tipleri",
+   "rows": [
+    {
+     "key": "BOOL",
+     "text": "1 bit: TRUE / FALSE"
+    },
+    {
+     "key": "BYTE",
+     "text": "8 bit, 16#00–16#FF"
+    },
+    {
+     "key": "WORD",
+     "text": "16 bit, bit dizisi (işaretsiz gösterim 0–65535)"
+    },
+    {
+     "key": "DWORD",
+     "text": "32 bit, bit dizisi"
+    },
+    {
+     "key": "INT",
+     "text": "16 bit işaretli: −32 768 … 32 767"
+    },
+    {
+     "key": "DINT",
+     "text": "32 bit işaretli: −2 147 483 648 … 2 147 483 647"
+    },
+    {
+     "key": "REAL",
+     "text": "32 bit kayan nokta (IEEE 754), yaklaşık 7 anlamlı hane"
+    },
+    {
+     "key": "LREAL",
+     "text": "64 bit kayan nokta (S7-1200/1500)"
+    },
+    {
+     "key": "TIME",
+     "text": "32 bit, ms cinsinden süre (T#5s)"
+    },
+    {
+     "key": "S5TIME",
+     "text": "16 bit BCD süre (S7-300/400 zamanlayıcıları)"
+    },
+    {
+     "key": "STRING",
+     "text": "2 bayt başlık + en fazla 254 karakter"
+    }
+   ],
+   "pitfalls": [
+    "Analog kart ham değeri INT'tir (S7-300/1200/1500'de 0–27648 = %0–100). REAL'e çevirmeden bölme yaparsan tam sayı bölmesi olur."
+   ]
+  },
+  {
+   "title": "S7 adresleme",
+   "source": "Siemens TIA Portal / STEP 7 yardım: Adresleme",
+   "rows": [
+    {
+     "key": "%I0.0 / %Q0.0",
+     "text": "Dijital giriş / çıkış: bayt.bit"
+    },
+    {
+     "key": "%M10.0",
+     "text": "Bellek biti (merker)"
+    },
+    {
+     "key": "%MB10, %MW10, %MD10",
+     "text": "Bellek baytı / word (MB10+MB11) / dword (MB10…MB13)"
+    },
+    {
+     "key": "%IW64",
+     "text": "Analog giriş word'ü (S7-1200/1500 varsayılan başlangıcı; S7-300'de PIW256)"
+    },
+    {
+     "key": "DB1.DBX0.0",
+     "text": "Veri bloğu biti (yalnızca standart / optimize edilmemiş DB)"
+    },
+    {
+     "key": "DB1.DBW0 / DB1.DBD0",
+     "text": "Veri bloğu word / dword"
+    },
+    {
+     "key": "Bayt sırası",
+     "text": "Big-endian: MW10'un yüksek baytı MB10'dur"
+    }
+   ],
+   "pitfalls": [
+    "MW10 ve MW11 aynı anda kullanılırsa MB11 çakışır. Word adreslerini 2'şer artır (MW10, MW12…).",
+    "Optimize DB'de mutlak adres (DBX/DBW) yoktur. HMI veya harici erişim için 'Optimized block access' kapatılmalı ya da sembolik erişim kullanılmalı."
+   ]
+  },
+  {
+   "title": "Modbus fonksiyon kodları",
+   "source": "MODBUS Application Protocol Specification V1.1b3 (modbus.org)",
+   "rows": [
+    {
+     "key": "01",
+     "text": "Read Coils (0xxxx)"
+    },
+    {
+     "key": "02",
+     "text": "Read Discrete Inputs (1xxxx)"
+    },
+    {
+     "key": "03",
+     "text": "Read Holding Registers (4xxxx)"
+    },
+    {
+     "key": "04",
+     "text": "Read Input Registers (3xxxx)"
+    },
+    {
+     "key": "05",
+     "text": "Write Single Coil"
+    },
+    {
+     "key": "06",
+     "text": "Write Single Register"
+    },
+    {
+     "key": "15 (0x0F)",
+     "text": "Write Multiple Coils"
+    },
+    {
+     "key": "16 (0x10)",
+     "text": "Write Multiple Registers"
+    },
+    {
+     "key": "İstisna 01",
+     "text": "Illegal function: cihaz bu fonksiyonu desteklemiyor"
+    },
+    {
+     "key": "İstisna 02",
+     "text": "Illegal data address: register yok, adres veya offset hatalı"
+    },
+    {
+     "key": "İstisna 03",
+     "text": "Illegal data value: değer veya adet geçersiz"
+    },
+    {
+     "key": "İstisna 04",
+     "text": "Server device failure"
+    },
+    {
+     "key": "İstisna 06",
+     "text": "Server device busy"
+    }
+   ],
+   "pitfalls": [
+    "40001 protokolde 0 adresidir. Cihaz kılavuzu 1 tabanlı, master 0 tabanlı ise değerler bir register kaymış gelir."
+   ]
+  },
+  {
+   "title": "Modbus RTU ve RS-485 hattı",
+   "source": "MODBUS over Serial Line Specification V1.02 (modbus.org)",
+   "rows": [
+    {
+     "key": "Çerçeve",
+     "text": "Adres (1) + Fonksiyon (1) + Veri (n) + CRC (2, önce düşük bayt)"
+    },
+    {
+     "key": "Çerçeve arası",
+     "text": "En az 3,5 karakter süresi sessizlik"
+    },
+    {
+     "key": "Adres",
+     "text": "1–247; 0 = yayın (broadcast, cevap yok)"
+    },
+    {
+     "key": "Kablo",
+     "text": "Bükümlü çift, ekranlı; ortak (0 V) iletken de çekilir"
+    },
+    {
+     "key": "Sonlandırma",
+     "text": "Hattın iki ucunda 120 Ω (ortada değil)"
+    },
+    {
+     "key": "Yük",
+     "text": "Segment başına 32 birim yük (tekrarlayıcısız)"
+    },
+    {
+     "key": "Mesafe",
+     "text": "9600 baud ve AWG26 veya daha kalın kabloda en fazla 1000 m; hız arttıkça kısalır"
+    },
+    {
+     "key": "Ayar",
+     "text": "Tüm cihazlarda hız, parite ve stop biti aynı olmalı (varsayılan çift parite)"
+    }
+   ],
+   "pitfalls": [
+    "Üreticiler A/B (D0/D1) etiketlerini ters kullanabilir. Haberleşme yoksa ilk deneme A ile B'yi yer değiştirmektir.",
+    "Yıldız (star) bağlantı ve uzun saplama (stub) yansımaya yol açar; papatya zinciri (daisy chain) kullan."
+   ]
+  },
+  {
+   "title": "PROFIBUS DP",
+   "source": "PROFIBUS Installation Guideline (PI, PROFIBUS & PROFINET International); IEC 61158 / IEC 61784",
+   "rows": [
+    {
+     "key": "Konnektör pin 3",
+     "text": "B hattı (RxD/TxD-P), kırmızı damar"
+    },
+    {
+     "key": "Konnektör pin 8",
+     "text": "A hattı (RxD/TxD-N), yeşil damar"
+    },
+    {
+     "key": "Pin 5 / Pin 6",
+     "text": "DGND / +5 V (sonlandırma beslemesi)"
+    },
+    {
+     "key": "Sonlandırma",
+     "text": "Segmentin yalnızca ilk ve son konnektöründe ON (390 / 220 / 390 Ω)"
+    },
+    {
+     "key": "Adres",
+     "text": "0–125; 126 yeni cihaz varsayılanı"
+    },
+    {
+     "key": "Segment",
+     "text": "En fazla 32 istasyon (tekrarlayıcı dahil)"
+    },
+    {
+     "key": "≤ 93,75 kbit/s",
+     "text": "1200 m"
+    },
+    {
+     "key": "187,5 kbit/s",
+     "text": "1000 m"
+    },
+    {
+     "key": "500 kbit/s",
+     "text": "400 m"
+    },
+    {
+     "key": "1,5 Mbit/s",
+     "text": "200 m"
+    },
+    {
+     "key": "3–12 Mbit/s",
+     "text": "100 m"
+    }
+   ],
+   "pitfalls": [
+    "Sonlandırma açık olan konnektörden sonraki cihazlar devre dışı kalır. Hat ortasında ON unutma.",
+    "Son cihaz çıkarılırsa sonlandırma beslemesi kesilir; aktif sonlandırma modülü kullan."
+   ]
+  },
+  {
+   "title": "PROFINET",
+   "source": "PROFINET Installation Guideline (PI); IEC 61158 / IEC 61784-2",
+   "rows": [
+    {
+     "key": "Hız",
+     "text": "100 Mbit/s tam çift yönlü (full duplex)"
+    },
+    {
+     "key": "Kablo",
+     "text": "PROFINET tip A (yeşil), Cat 5e veya üstü, ekranlı; cihazlar arası en fazla 100 m"
+    },
+    {
+     "key": "RJ45",
+     "text": "Pin 1-2 TD+/TD−, pin 3-6 RD+/RD−"
+    },
+    {
+     "key": "M12",
+     "text": "D kodlu, 4 pin (sahada IP67)"
+    },
+    {
+     "key": "Kimlik",
+     "text": "Cihaz adı (device name) ile tanınır; IP'yi kontrolcü atar"
+    },
+    {
+     "key": "Uygunluk sınıfları",
+     "text": "CC-A, CC-B (topoloji/teşhis), CC-C (IRT, izokron)"
+    }
+   ],
+   "pitfalls": [
+    "Cihaz değişiminde yeni cihaza aynı device name verilmezse çalışmaz. Topoloji tanımlıysa ad otomatik atanabilir.",
+    "Sıradan yönetilmeyen ofis switch'leri LLDP ve önceliği desteklemeyebilir; PROFINET onaylı switch kullan."
+   ]
+  }
+ ]
+}

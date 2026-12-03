@@ -31,6 +31,8 @@ object OfflineData {
         }.filter { it.params.isNotEmpty() }
     }
 
+    val automationSheets: CheatBook by lazy { json.decodeFromString(read("/data/automation_sheets.json")) }
+
     val motorTroubleshoot: TroubleGuide by lazy { json.decodeFromString(read("/data/motor_troubleshoot.json")) }
 
     /** Kod, isim veya açıklamada arar; büyük/küçük harf ve Türkçe karakter duyarsız. */
