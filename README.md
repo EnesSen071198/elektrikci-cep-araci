@@ -43,13 +43,9 @@ app/    Jetpack Compose arayüzü (Material 3), core'u kullanır
 > yetkili mühendis kararı yerine geçmez.
 
 ## Play yayını (imzalı AAB)
-1. Yükleme anahtarını **kendi bilgisayarında** üret (şifreyi kimseyle paylaşma, dosyayı yedekle):
-   ```bash
-   keytool -genkeypair -v -keystore upload.jks -alias upload -keyalg RSA -keysize 2048 -validity 10000
-   base64 -w0 upload.jks > upload.jks.b64   # macOS: base64 -i upload.jks -o upload.jks.b64
-   ```
-2. GitHub → repo → Settings → Secrets and variables → Actions'a ekle:
-   `KEYSTORE_BASE64` (b64 dosyasının içeriği), `KEYSTORE_PASSWORD`, `KEY_ALIAS` (`upload`), `KEY_PASSWORD`.
-3. `git tag v1.0.0 && git push origin v1.0.0` → **Release (Play)** workflow'u imzalı `elektrikci-cep.aab` üretir.
-4. Play Console'da Play App Signing açık olarak AAB'yi yükle. Mağaza metni: `docs/play-store/listing-tr.md`,
-   gizlilik politikası: `docs/privacy-policy.md` (herkese açık bir URL'de yayınlanmalı).
+Adım adım rehber, form cevapları ve mağaza görselleri: [`docs/play-store/YUKLEME-REHBERI.md`](docs/play-store/YUKLEME-REHBERI.md).
+
+Kısaca:
+1. Secrets'a `KEYSTORE_PASSWORD` ekle.
+2. Actions → **Yükleme anahtarı üret (bir kez)** → artifact'ten `upload.jks`'yi yedekle, `.b64.txt` içeriğini `KEYSTORE_BASE64` secret'ı yap.
+3. Actions → **Release (Play)** (ya da `v*` etiketi) → `elektrikci-cep.aab` Play Console'a yüklenir.

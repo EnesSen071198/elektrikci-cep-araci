@@ -1,0 +1,54 @@
+name: Yükleme anahtarı üret (bir kez)
+
+# Bilgisayarına JDK kurmadan Play yükleme anahtarı (upload key) üretir.
+# Önce repo Secrets'a KEYSTORE_PASSWORD ekle (en az 8 karakter). İsteğe bağlı: KEY_ALIAS (varsayılan "upload").
+# Çıktı: 1 gün saklanan "upload-anahtari" artifact'i (upload.jks + upload.jks.b64.txt).
+# KEYSTORE_BASE64 zaten tanımlıysa çalışmaz; yanlışlıkla anahtar değişmesin diye.
+on:
+  workflow_dispatch:
+    inputs:
+      sertifika_adi:
+        description: "Sertifikadaki ad (ör. Ad Soyad)"
+        required: true
+
+permissions:
+  contents: read
+
+jobs:
+  keygen:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: Anahtarı üret
+        env:
+          STORE_PASS: ${{ secrets.KEYSTORE_PASSWORD }}
+          ALIAS: ${{ secrets.KEY_ALIAS || 'upload' }}
+          EXISTING: ${{ secrets.KEYSTORE_BASE64 }}
+          CN: ${{ inputs.sertifika_adi }}
+        run: |
+          if [ -n "$EXISTING" ]; then
+            echo "::error::KEYSTORE_BASE64 zaten tanımlı. Mevcut anahtarı kullan; yenisini üretmek için önce o secret'ı sil."
+            exit 1
+          fi
+          if [ ${#STORE_PASS} -lt 8 ]; then
+            echo "::error::KEYSTORE_PASSWORD secret'ı yok veya 8 karakterden kısa."
+            exit 1
+          fi
+          CN_SAFE=$(printf '%s' "$CN" | tr -d ',=+<>#;"\\')
+          keytool -genkeypair -keystore upload.jks -storetype PKCS12 -alias "$ALIAS" \
+            -keyalg RSA -keysize 2048 -validity 10000 \
+            -storepass:env STORE_PASS -dname "CN=$CN_SAFE, C=TR"
+          base64 -w0 upload.jks > upload.jks.b64.txt
+          keytool -list -keystore upload.jks -storepass:env STORE_PASS | grep -i fingerprint || true
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: upload-anahtari
+          path: |
+            upload.jks
+            upload.jks.b64.txt
+          retention-days: 1
