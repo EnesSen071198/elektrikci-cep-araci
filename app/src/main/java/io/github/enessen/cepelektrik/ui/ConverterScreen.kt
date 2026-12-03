@@ -41,7 +41,7 @@ private fun Bands(colors: List<Band>) {
 @Composable
 fun ConverterScreen() = ScreenColumn {
     // Güç
-    Text("Güç: kW ↔ HP", style = MaterialTheme.typography.titleMedium)
+    Text(tx("Güç: kW ↔ HP"), style = MaterialTheme.typography.titleMedium)
     val kw = rememberField("7,5")
     val hp = rememberField("")
     NumberField("kW", kw, "kW")
@@ -52,7 +52,7 @@ fun ConverterScreen() = ScreenColumn {
     hp.value.toNum()?.let { ResultCard("${Converters.hpToKw(it).fmt(3)} kW", emptyList()) }
 
     HorizontalDivider()
-    Text("Kesit: AWG ↔ mm²", style = MaterialTheme.typography.titleMedium)
+    Text(tx("Kesit: AWG ↔ mm²"), style = MaterialTheme.typography.titleMedium)
     var awg by rememberSaveable { mutableStateOf(10) }
     ChoiceRow("AWG", Converters.AWG_RANGE.filter { it <= 24 && (it <= 0 || it % 2 == 0) }, awg, { if (it > 0) "$it" else "${1 - it}/0" }) { awg = it }
     val area = Converters.awgAreaMm2(awg)
@@ -72,7 +72,7 @@ fun ConverterScreen() = ScreenColumn {
     Note("AWG kesitleri IEC kesitleriyle birebir eşleşmez; akım taşıma için daima eşit veya büyük IEC kesiti seç.", warning = true)
 
     HorizontalDivider()
-    Text("Direnç renk kodu", style = MaterialTheme.typography.titleMedium)
+    Text(tx("Direnç renk kodu"), style = MaterialTheme.typography.titleMedium)
     val digitColors = Band.entries.filter { it.digit != null }
     var five by rememberSaveable { mutableStateOf(false) }
     var d1 by rememberSaveable { mutableStateOf(Band.YELLOW) }
@@ -100,7 +100,7 @@ fun ConverterScreen() = ScreenColumn {
     ohm.value.toNum()?.let { v -> safeCalc { Converters.encodeResistor4(v) }.onSuccess { Bands(it) } }
 
     HorizontalDivider()
-    Text("Sıcaklık ve basınç", style = MaterialTheme.typography.titleMedium)
+    Text(tx("Sıcaklık ve basınç"), style = MaterialTheme.typography.titleMedium)
     val c = rememberField("")
     NumberField("°C", c, "°C")
     c.value.toNum()?.let { ResultCard("${Converters.cToF(it).fmt(1)} °F", emptyList()) }

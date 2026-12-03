@@ -22,6 +22,7 @@ import androidx.compose.material.icons.outlined.Memory
 import androidx.compose.material.icons.outlined.Palette
 import androidx.compose.material.icons.outlined.Sensors
 import androidx.compose.material.icons.outlined.SwapHoriz
+import androidx.compose.material.icons.outlined.Settings
 import androidx.compose.material.icons.outlined.SettingsInputComponent
 import androidx.compose.material.icons.outlined.TrendingDown
 import androidx.compose.material3.Card
@@ -59,46 +60,68 @@ enum class Tool(val route: String, val title: String, val subtitle: String, val 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun App() {
-    CepTheme {
-        val context = androidx.compose.ui.platform.LocalContext.current
-        val appState = androidx.compose.runtime.remember { AppState(context.applicationContext) }
-        val nav = rememberNavController()
-        val entry by nav.currentBackStackEntryAsState()
-        val current = Tool.entries.firstOrNull { it.route == entry?.destination?.route }
-        Scaffold(
-            topBar = {
-                TopAppBar(
-                    title = { Text(current?.title ?: if (entry?.destination?.route == "history") "Hesap Geçmişi" else "Elektrikçi Cep") },
-                    actions = {
-                        if (entry?.destination?.route != "history") {
-                            IconButton(onClick = { nav.navigate("history") }) {
-                                Icon(Icons.Outlined.History, contentDescription = "Hesap geçmişi")
+    val context = androidx.compose.ui.platform.LocalContext.current
+    val appState = androidx.compose.runtime.remember { AppState(context.applicationContext) }
+    val themeMode by appState.theme
+    val lang by appState.lang
+    CepTheme(themeMode) {
+        androidx.compose.runtime.CompositionLocalProvider(LocalAppState provides appState, LocalLang provides lang) {
+            val nav = rememberNavController()
+            val entry by nav.currentBackStackEntryAsState()
+            val route = entry?.destination?.route
+            val current = Tool.entries.firstOrNull { it.route == route }
+            Scaffold(
+                topBar = {
+                    TopAppBar(
+                        title = {
+                            Text(
+                                tx(
+                                    current?.title ?: when (route) {
+                                        "history" -> "Hesap Geçmişi"
+                                        "settings" -> "Ayarlar"
+                                        else -> "Elektrikçi Cep"
+                                    },
+                                ),
+                            )
+                        },
+                        actions = {
+                            if (route == "home") {
+                                IconButton(onClick = { nav.navigate("history") }) {
+                                    Icon(Icons.Outlined.History, contentDescription = tx("Hesap geçmişi"))
+                                }
+                                IconButton(onClick = { nav.navigate("settings") }) {
+                                    Icon(Icons.Outlined.Settings, contentDescription = tx("Ayarlar"))
+                                }
                             }
-                        }
-                    },
-                    navigationIcon = {
-                        if (entry != null && entry?.destination?.route != "home") IconButton(onClick = { nav.popBackStack() }) {
-                            Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Geri")
-                        } else Icon(Icons.Outlined.Bolt, null, Modifier.padding(start = 12.dp))
-                    },
-                )
-            },
-        ) { pad ->
-            androidx.compose.runtime.CompositionLocalProvider(LocalAppState provides appState) {
-            NavHost(nav, startDestination = "home", modifier = Modifier.padding(pad)) {
-                composable("history") { HistoryScreen() }
-                composable("home") { Home { nav.navigate(it.route) } }
-                tool(Tool.CABLE) { CableScreen() }
-                tool(Tool.DROP) { VoltageDropScreen() }
-                tool(Tool.SHORT) { ShortCircuitScreen() }
-                tool(Tool.MOTOR) { MotorScreen() }
-                tool(Tool.ANALOG) { AnalogScreen() }
-                tool(Tool.COMP) { CompensationScreen() }
-                tool(Tool.EARTH) { EarthingScreen() }
-                tool(Tool.CONVERT) { ConverterScreen() }
-                tool(Tool.REF) { ReferenceScreen() }
-                tool(Tool.FAULT) { FaultCodeScreen() }
-                tool(Tool.SAP) { SapScreen() }
+                        },
+                        navigationIcon = {
+                            if (route != null && route != "home") {
+                                IconButton(onClick = { nav.popBackStack() }) {
+                                    Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = tx("Geri"))
+                                }
+                            } else {
+                                Icon(Icons.Outlined.Bolt, null, Modifier.padding(start = 12.dp))
+                            }
+                        },
+                    )
+                },
+            ) { pad ->
+                NavHost(nav, startDestination = "home", modifier = Modifier.padding(pad)) {
+                    composable("home") { Home { nav.navigate(it.route) } }
+                    composable("history") { HistoryScreen() }
+                    composable("settings") { SettingsScreen() }
+                    tool(Tool.CABLE) { CableScreen() }
+                    tool(Tool.DROP) { VoltageDropScreen() }
+                    tool(Tool.SHORT) { ShortCircuitScreen() }
+                    tool(Tool.MOTOR) { MotorScreen() }
+                    tool(Tool.ANALOG) { AnalogScreen() }
+                    tool(Tool.COMP) { CompensationScreen() }
+                    tool(Tool.EARTH) { EarthingScreen() }
+                    tool(Tool.CONVERT) { ConverterScreen() }
+                    tool(Tool.REF) { ReferenceScreen() }
+                    tool(Tool.FAULT) { FaultCodeScreen() }
+                    tool(Tool.SAP) { SapScreen() }
+                }
             }
         }
     }
@@ -123,8 +146,8 @@ private fun Home(open: (Tool) -> Unit) {
             Card(onClick = { open(t) }, modifier = Modifier.fillMaxWidth()) {
                 Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
                     Icon(t.icon, null, tint = MaterialTheme.colorScheme.primary)
-                    Text(t.title, style = MaterialTheme.typography.titleMedium)
-                    Text(t.subtitle, style = MaterialTheme.typography.bodySmall)
+                    Text(tx(t.title), style = MaterialTheme.typography.titleMedium)
+                    Text(tx(t.subtitle), style = MaterialTheme.typography.bodySmall)
                 }
             }
         }

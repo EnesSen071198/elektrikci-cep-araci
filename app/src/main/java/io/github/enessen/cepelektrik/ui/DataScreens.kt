@@ -59,7 +59,7 @@ fun FaultCodeScreen() {
                 value = query,
                 onValueChange = { query = it },
                 leadingIcon = { Icon(Icons.Outlined.Search, null) },
-                label = { Text("Kod veya kelime (ör. 2330, toprak, fan)") },
+                label = { Text(tx("Kod veya kelime (ör. 2330, toprak, fan)")) },
                 singleLine = true,
                 modifier = Modifier.fillMaxWidth(),
             )
@@ -86,7 +86,7 @@ fun FaultCodeScreen() {
             val key = "${f.drive}:${f.code}"
             FaultCard(f, key in favs) { state.toggleFavorite(key) }
         }
-        if (results.isEmpty()) item { Text("Sonuç yok. Listede olmayan kodu uydurma yerine kılavuzdan kontrol et.") }
+        if (results.isEmpty()) item { Text(tx("Sonuç yok. Listede olmayan kodu uydurma yerine kılavuzdan kontrol et.")) }
     }
 }
 
@@ -145,7 +145,7 @@ private fun SapCard(t: SapTransaction) {
                 t.pitfalls.forEach { Text("⚠ $it", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.error) }
                 if (t.related.isNotEmpty()) Text("İlgili: ${t.related.joinToString()}", style = MaterialTheme.typography.labelSmall)
             } else {
-                Text("Adımlar için dokun", style = MaterialTheme.typography.labelSmall)
+                Text(tx("Adımlar için dokun"), style = MaterialTheme.typography.labelSmall)
             }
         }
     }

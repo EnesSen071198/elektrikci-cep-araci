@@ -42,9 +42,9 @@ fun HistoryScreen() {
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     Button(onClick = { state.sharePdf(entries) }) {
                         Icon(Icons.Outlined.PictureAsPdf, null)
-                        Text(" Tümünü PDF paylaş")
+                        Text(tx(" Tümünü PDF paylaş"))
                     }
-                    OutlinedButton(onClick = { state.clear() }) { Text("Temizle") }
+                    OutlinedButton(onClick = { state.clear() }) { Text(tx("Temizle")) }
                 }
             }
         }

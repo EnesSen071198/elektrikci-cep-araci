@@ -27,13 +27,13 @@ fun AnalogScreen() = ScreenColumn {
     val supply = rememberField("24")
     val txMin = rememberField("12")
 
-    Text("Ölçüm aralığı (LRV / URV)", style = MaterialTheme.typography.titleMedium)
+    Text(tx("Ölçüm aralığı (LRV / URV)"), style = MaterialTheme.typography.titleMedium)
     NumberField("4 mA değeri (LRV)", lrv)
     NumberField("20 mA değeri (URV)", urv)
     OutlinedTextField(
         value = unit.value,
         onValueChange = { unit.value = it },
-        label = { Text("Birim (m, bar, °C, m³/h…)") },
+        label = { Text(tx("Birim (m, bar, °C, m³/h…)")) },
         singleLine = true,
         modifier = Modifier.fillMaxWidth(),
     )
@@ -44,7 +44,7 @@ fun AnalogScreen() = ScreenColumn {
     val u = unit.value.trim()
 
     HorizontalDivider()
-    Text("mA → değer", style = MaterialTheme.typography.titleMedium)
+    Text(tx("mA → değer"), style = MaterialTheme.typography.titleMedium)
     NumberField("Ölçülen akım", ma, "mA")
     range.onSuccess { r ->
         ma.value.toNum()?.let { i ->
@@ -62,14 +62,14 @@ fun AnalogScreen() = ScreenColumn {
         }
     }
 
-    Text("Değer → mA (simülasyon / kalibrasyon)", style = MaterialTheme.typography.titleMedium)
+    Text(tx("Değer → mA (simülasyon / kalibrasyon)"), style = MaterialTheme.typography.titleMedium)
     NumberField("Proses değeri", value, u)
     range.onSuccess { r ->
         value.value.toNum()?.let { v -> ResultCard("${AnalogScaling.valueToMa(v, r, sqrt).fmt(3)} mA", emptyList()) }
     }
 
     HorizontalDivider()
-    Text("PLC ham değeri", style = MaterialTheme.typography.titleMedium)
+    Text(tx("PLC ham değeri"), style = MaterialTheme.typography.titleMedium)
     ChoiceRow("Analog kart", AnalogScaling.RawRange.entries, raw, { it.label }) { raw = it }
     NumberField("Ham değer (raw)", rawIn)
     range.onSuccess { r ->
@@ -81,7 +81,7 @@ fun AnalogScreen() = ScreenColumn {
     }
 
     HorizontalDivider()
-    Text("Döngü yük direnci (loop load)", style = MaterialTheme.typography.titleMedium)
+    Text(tx("Döngü yük direnci (loop load)"), style = MaterialTheme.typography.titleMedium)
     NumberField("Besleme gerilimi", supply, "V")
     NumberField("Transmitter min. gerilimi", txMin, "V")
     safeCalc { AnalogScaling.maxLoopResistance(supply.value.toNum()!!, txMin.value.toNum()!!) }

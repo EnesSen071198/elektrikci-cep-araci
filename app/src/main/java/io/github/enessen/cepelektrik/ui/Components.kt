@@ -56,7 +56,7 @@ fun NumberField(label: String, state: MutableState<String>, unit: String = "") {
     OutlinedTextField(
         value = state.value,
         onValueChange = { state.value = it },
-        label = { Text(label) },
+        label = { Text(tx(label)) },
         suffix = { if (unit.isNotEmpty()) Text(unit) },
         singleLine = true,
         isError = state.value.isNotEmpty() && state.value.toNum() == null,
@@ -69,10 +69,10 @@ fun NumberField(label: String, state: MutableState<String>, unit: String = "") {
 @Composable
 fun <T> ChoiceRow(label: String, options: List<T>, selected: T, text: (T) -> String, onSelect: (T) -> Unit) {
     Column {
-        Text(label, style = MaterialTheme.typography.labelLarge)
+        Text(tx(label), style = MaterialTheme.typography.labelLarge)
         FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             options.forEach { o ->
-                FilterChip(selected = o == selected, onClick = { onSelect(o) }, label = { Text(text(o)) })
+                FilterChip(selected = o == selected, onClick = { onSelect(o) }, label = { Text(tx(text(o))) })
             }
         }
     }
@@ -88,12 +88,13 @@ fun ResultCard(title: String, lines: List<Pair<String, String>>) {
             val state = LocalAppState.current
             val tool = LocalToolTitle.current
             val context = androidx.compose.ui.platform.LocalContext.current
+            val savedMsg = tx("Geçmişe kaydedildi")
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Text(title, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold, modifier = Modifier.weight(1f))
                 if (tool.isNotEmpty()) {
                     androidx.compose.material3.IconButton(onClick = {
                         state.save(tool, title, lines)
-                        android.widget.Toast.makeText(context, "Geçmişe kaydedildi", android.widget.Toast.LENGTH_SHORT).show()
+                        android.widget.Toast.makeText(context, savedMsg, android.widget.Toast.LENGTH_SHORT).show()
                     }) { Icon(androidx.compose.material.icons.Icons.Outlined.BookmarkAdd, contentDescription = "Kaydet") }
                     androidx.compose.material3.IconButton(onClick = {
                         state.shareText(buildString {
@@ -105,8 +106,8 @@ fun ResultCard(title: String, lines: List<Pair<String, String>>) {
             }
             lines.forEach { (k, v) ->
                 Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
-                    Text(k, style = MaterialTheme.typography.bodyMedium, modifier = Modifier.weight(1f))
-                    Text(v, style = MaterialTheme.typography.bodyLarge, fontWeight = FontWeight.SemiBold)
+                    Text(tx(k), style = MaterialTheme.typography.bodyMedium, modifier = Modifier.weight(1f))
+                    Text(tx(v), style = MaterialTheme.typography.bodyLarge, fontWeight = FontWeight.SemiBold)
                 }
             }
         }
@@ -121,7 +122,7 @@ fun Note(text: String, warning: Boolean = false) {
             contentDescription = null,
             tint = if (warning) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.primary,
         )
-        Text(text, style = MaterialTheme.typography.bodySmall)
+        Text(tx(text), style = MaterialTheme.typography.bodySmall)
     }
 }
 
@@ -140,14 +141,14 @@ fun FormulaCard(ref: io.github.enessen.cepelektrik.core.calc.CalcReference) {
         modifier = Modifier.fillMaxWidth(),
     ) {
         Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-            Text("Formül (Formula)", style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.Bold)
+            Text(tx("Formül (Formula)"), style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.Bold)
             ref.formulas.forEach {
                 Text(it, style = MaterialTheme.typography.bodyMedium, fontFamily = androidx.compose.ui.text.font.FontFamily.Monospace)
             }
-            Text("Standart (Standard)", style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.Bold)
+            Text(tx("Standart (Standard)"), style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.Bold)
             ref.standards.forEach { Text("• $it", style = MaterialTheme.typography.bodySmall) }
             if (ref.assumptions.isNotEmpty()) {
-                Text("Varsayımlar", style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.Bold)
+                Text(tx("Varsayımlar"), style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.Bold)
                 ref.assumptions.forEach { Text("• $it", style = MaterialTheme.typography.bodySmall) }
             }
         }
