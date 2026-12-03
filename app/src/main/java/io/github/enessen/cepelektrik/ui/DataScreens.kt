@@ -1,6 +1,8 @@
 package io.github.enessen.cepelektrik.ui
 
+import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
@@ -10,7 +12,10 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Star
 import androidx.compose.material.icons.outlined.Search
+import androidx.compose.material.icons.outlined.StarBorder
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.AssistChip
 import androidx.compose.material3.Card
 import androidx.compose.material3.FilterChip
@@ -37,7 +42,12 @@ import io.github.enessen.cepelektrik.core.data.SapTransaction
 fun FaultCodeScreen() {
     var query by rememberSaveable { mutableStateOf("") }
     var drive by rememberSaveable { mutableStateOf<String?>(null) }
-    val results = remember(query, drive) { OfflineData.searchFaults(query, drive) }
+    var onlyFav by rememberSaveable { mutableStateOf(false) }
+    val state = LocalAppState.current
+    val favs by state.favorites
+    val results = remember(query, drive, onlyFav, favs) {
+        OfflineData.searchFaults(query, drive).filter { !onlyFav || "${it.drive}:${it.code}" in favs }
+    }
 
     LazyColumn(
         contentPadding = PaddingValues(16.dp),
@@ -53,10 +63,18 @@ fun FaultCodeScreen() {
                 singleLine = true,
                 modifier = Modifier.fillMaxWidth(),
             )
-            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            Row(
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
+                modifier = Modifier.horizontalScroll(rememberScrollState()),
+            ) {
                 listOf(null, "ACS580", "ACS880").forEach { d ->
                     FilterChip(selected = drive == d, onClick = { drive = d }, label = { Text(d ?: "Tümü") })
                 }
+                FilterChip(
+                    selected = onlyFav,
+                    onClick = { onlyFav = !onlyFav },
+                    label = { Text("★ Favoriler (${favs.size})") },
+                )
             }
             Note(
                 "Girişler ABB firmware kılavuzlarının Fault tracing bölümünden özetlendi. " +
@@ -64,13 +82,16 @@ fun FaultCodeScreen() {
                 warning = true,
             )
         }
-        items(results, key = { it.drive + it.code }) { FaultCard(it) }
+        items(results, key = { it.drive + it.code }) { f ->
+            val key = "${f.drive}:${f.code}"
+            FaultCard(f, key in favs) { state.toggleFavorite(key) }
+        }
         if (results.isEmpty()) item { Text("Sonuç yok. Listede olmayan kodu uydurma yerine kılavuzdan kontrol et.") }
     }
 }
 
 @Composable
-private fun FaultCard(f: FaultCode) {
+private fun FaultCard(f: FaultCode, favorite: Boolean, onToggleFavorite: () -> Unit) {
     Card(Modifier.fillMaxWidth()) {
         Column(Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -78,6 +99,13 @@ private fun FaultCard(f: FaultCode) {
                 Column(Modifier.weight(1f)) {
                     Text(f.nameTr, style = MaterialTheme.typography.titleSmall)
                     Text("${f.name} · ${f.drive}", style = MaterialTheme.typography.bodySmall)
+                }
+                IconButton(onClick = onToggleFavorite) {
+                    Icon(
+                        if (favorite) Icons.Filled.Star else Icons.Outlined.StarBorder,
+                        contentDescription = if (favorite) "Favoriden çıkar" else "Favorilere ekle",
+                        tint = MaterialTheme.colorScheme.secondary,
+                    )
                 }
             }
             Text("Neden: ${f.cause}", style = MaterialTheme.typography.bodyMedium)
