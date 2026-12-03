@@ -36,6 +36,7 @@ import androidx.compose.material.icons.outlined.History
 import androidx.compose.material.icons.outlined.Inventory2
 import androidx.compose.material.icons.outlined.Memory
 import androidx.compose.material.icons.outlined.Palette
+import androidx.compose.material.icons.outlined.Power
 import androidx.compose.material.icons.outlined.ReportProblem
 import androidx.compose.material.icons.outlined.Router
 import androidx.compose.material.icons.outlined.Search
@@ -101,6 +102,7 @@ enum class Tool(
     CABLE("cable", "Kablo Kesiti", "Cable sizing", Icons.Outlined.Cable, Category.CALC),
     DROP("drop", "Gerilim Düşümü", "Voltage drop", Icons.Outlined.TrendingDown, Category.CALC),
     SHORT("short", "Kısa Devre & Şalter", "Isc, MCB / MCCB", Icons.Outlined.FlashOn, Category.CALC),
+    TRAFO("trafo", "Trafo Seçimi", "kVA, yüklenme, Isc", Icons.Outlined.Power, Category.CALC),
     COMP("comp", "Kompanzasyon", "Power factor (cos φ)", Icons.Outlined.ElectricMeter, Category.CALC),
     EARTH("earth", "Topraklama", "Earthing / Zs", Icons.Outlined.Grass, Category.CALC),
     MOTOR("motor", "Motor Akımı", "Motor rated current", Icons.Outlined.SettingsInputComponent, Category.MOTOR),
@@ -205,6 +207,7 @@ fun App() {
                     tool(Tool.CHECKLIST) { ChecklistScreen() }
                     tool(Tool.PARAMS) { DriveParamScreen() }
                     tool(Tool.AUTOMATION) { AutomationScreen() }
+                    tool(Tool.TRAFO) { TransformerScreen() }
                 }
             }
         }

@@ -171,4 +171,23 @@ object References {
             "Ölçümden sonra sargıyı en az test süresi kadar topraklayarak deşarj et",
         ),
     )
+
+    val TRANSFORMER = CalcReference(
+        formulas = listOf(
+            "S_yük = P_kurulu × k_eş / cos φ",
+            "S_gerekli = S_yük × (1 + rezerv)",
+            "In = S / (√3 · U)",
+            "Isc ≈ In / uk",
+        ),
+        standards = listOf(
+            "IEC 60076-1 (güç trafoları, genel; anma değerleri)",
+            "IEC 60076-5:2006, Tablo 1 (minimum kısa devre empedansı)",
+            "IEC 60909-0 (kısa devre hesabında trafo empedansı)",
+        ),
+        assumptions = listOf(
+            "Isc hesabında OG şebekesi sonsuz güçlü kabul edilir; gerçek değer biraz daha düşüktür",
+            "Eşzamanlılık katsayısı tesis tipine göre seçilir; motor kalkışları ve harmonikler ayrıca değerlendirilmeli",
+            "Ekonomik çalışma için yüklenme genelde %60–80 aralığında hedeflenir (saha pratiği)",
+        ),
+    )
 }
