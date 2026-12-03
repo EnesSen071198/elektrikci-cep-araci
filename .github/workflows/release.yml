@@ -1,7 +1,8 @@
 name: Release (Play)
 
 # "v1.0.0" gibi bir etiket itildiğinde veya elle çalıştırıldığında imzalı AAB + APK üretir.
-# Gerekli GitHub Secrets: KEYSTORE_BASE64, KEYSTORE_PASSWORD, KEY_ALIAS, KEY_PASSWORD
+# Gerekli GitHub Secrets: KEYSTORE_BASE64, KEYSTORE_PASSWORD. İsteğe bağlı: KEY_ALIAS (varsayılan upload),
+# KEY_PASSWORD (yoksa KEYSTORE_PASSWORD kullanılır; PKCS12 anahtarlarda ikisi aynıdır).
 on:
   push:
     tags: ["v*"]
@@ -35,8 +36,8 @@ jobs:
       - name: Test + imzalı AAB ve APK
         env:
           SIGNING_STORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
-          SIGNING_KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
-          SIGNING_KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
+          SIGNING_KEY_ALIAS: ${{ secrets.KEY_ALIAS || 'upload' }}
+          SIGNING_KEY_PASSWORD: ${{ secrets.KEY_PASSWORD || secrets.KEYSTORE_PASSWORD }}
           VERSION_CODE: ${{ github.run_number }}
         run: ./gradlew :core:test :app:bundleRelease :app:assembleRelease --stacktrace
 
