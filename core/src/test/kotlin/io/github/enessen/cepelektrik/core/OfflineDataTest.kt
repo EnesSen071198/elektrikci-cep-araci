@@ -9,7 +9,7 @@ class OfflineDataTest {
 
     @Test fun faultCodes_loadAndAreWellFormed() {
         val entries = OfflineData.faultCodes.entries
-        assertTrue(entries.size >= 40)
+        assertTrue(entries.size >= 80)
         val hex = Regex("^[0-9A-F]{4}$")
         entries.forEach {
             assertTrue("kod: ${it.code}", hex.matches(it.code))

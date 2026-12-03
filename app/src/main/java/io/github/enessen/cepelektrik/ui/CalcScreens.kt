@@ -15,6 +15,7 @@ import io.github.enessen.cepelektrik.core.calc.Conductor
 import io.github.enessen.cepelektrik.core.calc.Earthing
 import io.github.enessen.cepelektrik.core.calc.MotorCurrent
 import io.github.enessen.cepelektrik.core.calc.Phase
+import io.github.enessen.cepelektrik.core.calc.References
 import io.github.enessen.cepelektrik.core.calc.VoltageDrop
 
 private fun Phase.defaultVoltage() = if (this == Phase.THREE) "400" else "230"
@@ -78,15 +79,10 @@ fun CableScreen() = ScreenColumn {
     }.onFailure { if (it !is NullPointerException) ErrorText(it.message ?: "Hesaplanamadı") }
 
     HorizontalDivider()
-    Note("Koşul: Ib ≤ In ≤ Iz. Kaynak: ${AmpacityTables.SOURCE}.")
+    FormulaCard(References.CABLE)
     if (!AmpacityTables.VERIFIED) {
-        Note(
-            "Akım tabloları standarttan aktarıldı ama basılı standart ile satır satır doğrulanmadı. " +
-                "Proje/teklif için standart tabloyla kontrol et.",
-            warning = true,
-        )
+        Note(AmpacityTables.VERIFICATION_NOTE + " Proje/teklif için basılı standartla kontrol et.", warning = true)
     }
-    Note("Kısa devre ısıl dayanımı (k²S² ≥ I²t) ve hata çevrim empedansı bu ekranda kontrol edilmez → Topraklama ekranı.")
 }
 
 @Composable
@@ -123,8 +119,7 @@ fun VoltageDropScreen() = ScreenColumn {
     }.onFailure { if (it !is NullPointerException) ErrorText(it.message ?: "Hesaplanamadı") }
 
     HorizontalDivider()
-    Note("u = b·(ρ·L/S·cosφ + λ·L·sinφ)·Ib, b=1 (3~) / 2 (1~), ρ = 1,25·ρ20, λ = 0,08 mΩ/m. IEC 60364-5-52 Ek G.")
-    Note("Ek G sınırları (kamu AG şebekesinden besleme): aydınlatma %3, diğer %5. Özel trafo beslemesinde %6 / %8.")
+    FormulaCard(References.VOLTAGE_DROP)
 }
 
 @Composable
@@ -156,7 +151,7 @@ fun MotorScreen() = ScreenColumn {
     }.onFailure { if (it !is NullPointerException) ErrorText(it.message ?: "Hesaplanamadı") }
 
     HorizontalDivider()
-    Note("I = P / (√3·U·η·cosφ). Etiketteki kW mil gücüdür; verim girilmezse akım düşük çıkar.")
+    FormulaCard(References.MOTOR)
     Note("Termik röle ayarı etiket akımına (In) göre yapılır, hesaplanan değere göre değil.", warning = true)
 }
 
@@ -202,7 +197,7 @@ fun CompensationScreen() = ScreenColumn {
         )
     }.onFailure { if (it !is NullPointerException) ErrorText(it.message ?: "Hesaplanamadı") }
 
-    Note("Qc = P·(tanφ1 − tanφ2). Üçgen: C = Qc / (3·ω·U²).")
+    FormulaCard(References.COMPENSATION)
     if (!Compensation.TR_LIMITS_VERIFIED) {
         Note(
             "Endüktif %${Compensation.TR_INDUCTIVE_RATIO_LIMIT_PERCENT.fmt(0)} / kapasitif %${Compensation.TR_CAPACITIVE_RATIO_LIMIT_PERCENT.fmt(0)} sınırı " +
@@ -262,6 +257,6 @@ fun EarthingScreen() = ScreenColumn {
             )
         }.onFailure { if (it !is NullPointerException) ErrorText(it.message ?: "Hesaplanamadı") }
 
-    Note("Çubuk: Dwight formülü R = ρ/(2πL)·(ln(8L/d) − 1). Şerit: yaklaşık R ≈ 2ρ/L. IEC 60364-4-41 madde 411.4 (TN), 411.5 (TT).")
+    FormulaCard(References.EARTHING)
     Note("Hesap ön boyutlandırma içindir; kabul için topraklama ölçer ile ölçüm şarttır.", warning = true)
 }

@@ -7,13 +7,21 @@ package io.github.enessen.cepelektrik.core.calc
  *  - Yöntem C (duvar/tava üzerine tutturulmuş, delikli olmayan): Tablo B.52.2 (PVC), B.52.3 (XLPE/EPR)
  *  - Yöntem E (serbest havada çok damarlı kablo, delikli tava): Tablo B.52.10 (PVC), B.52.12 (XLPE/EPR)
  *
- * DOĞRULAMA DURUMU: Değerler standart tablolardan aktarılmıştır, ancak bu sürümde
- * basılı standart ile satır satır karşılaştırması henüz yapılmadı. [VERIFIED] false
- * iken uygulama ekranında uyarı gösterilir.
+ * DOĞRULAMA DURUMU (2026-12-03), bağımsız kaynak: Schneider Electric "Electrical Installation Guide"
+ * (electrical-installation.org), IEC tablolarını yeniden yayımlar:
+ *  - Yöntem C / PVC / 3 yüklü: Fig. G20 (= Tablo B.52.4) ile 1,5–300 mm² birebir aynı.
+ *  - Sıcaklık katsayıları: Fig. G12 (= Tablo B.52.14) ile birebir aynı.
+ *  - Gruplama satır 1: Fig. G16 (= Tablo B.52.17) ile birebir aynı.
+ *  - Diğer 7 sütun: basitleştirilmiş Tablo C.52.1 (Fig. G21) ile 1,5–240 mm² arasında tutarlı
+ *    (C.52.1 değerleri ≤ bu tablo, fark ≤ %3,1). Birebir B tablosu ile değil, 300 mm² çapraz kontrolsüz.
+ *  Bu yüzden [VERIFIED] = false kalır; ekranda kısmi doğrulama notu gösterilir.
  */
 object AmpacityTables {
 
     const val VERIFIED = false
+    const val VERIFICATION_NOTE =
+        "Yöntem C-PVC-3 yüklü sütun, sıcaklık ve gruplama katsayıları IEC tablolarıyla birebir kontrol edildi. " +
+            "Diğer sütunlar IEC 60364-5-52 Tablo C.52.1 (basitleştirilmiş) ile %3,1 içinde tutarlı; 300 mm² kontrol edilmedi."
     const val SOURCE = "IEC 60364-5-52:2009 Ek B (Tablo B.52.2–B.52.5, B.52.10–B.52.12, B.52.14, B.52.17)"
 
     val SECTIONS_MM2 = doubleArrayOf(
