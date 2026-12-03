@@ -113,3 +113,24 @@ fun ErrorText(msg: String) {
 
 /** Hesabı güvenle çalıştırır: eksik giriş → null, geçersiz giriş → hata mesajı. */
 inline fun <R> safeCalc(block: () -> R): Result<R> = runCatching(block)
+
+@Composable
+fun FormulaCard(ref: io.github.enessen.cepelektrik.core.calc.CalcReference) {
+    Card(
+        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceVariant),
+        modifier = Modifier.fillMaxWidth(),
+    ) {
+        Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+            Text("Formül (Formula)", style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.Bold)
+            ref.formulas.forEach {
+                Text(it, style = MaterialTheme.typography.bodyMedium, fontFamily = androidx.compose.ui.text.font.FontFamily.Monospace)
+            }
+            Text("Standart (Standard)", style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.Bold)
+            ref.standards.forEach { Text("• $it", style = MaterialTheme.typography.bodySmall) }
+            if (ref.assumptions.isNotEmpty()) {
+                Text("Varsayımlar", style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.Bold)
+                ref.assumptions.forEach { Text("• $it", style = MaterialTheme.typography.bodySmall) }
+            }
+        }
+    }
+}

@@ -10,7 +10,7 @@ Sahadaki elektrik / otomasyon mühendisi için **tamamen offline** çalışan An
 | Motor nominal akımı (Rated current) | η ve cos φ ile, DOL ve yıldız-üçgen kalkış akımı | I = P / (√3·U·η·cosφ) |
 | Kompanzasyon (Power factor) | Qc, faz başına µF, kondansatör akımı, fatura reaktif oran kontrolü | Qc = P·(tanφ1 − tanφ2) |
 | Topraklama (Earthing) | Çubuk (Dwight), şerit, TT (RA·IΔn ≤ 50 V), TN (Zs ≤ U0/Ia) | IEC 60364-4-41 |
-| ABB arıza kodları | ACS580 / ACS880 fault kodları, Türkçe neden + yapılacak, kaynak sayfası | ABB firmware kılavuzları |
+| ABB arıza kodları | ACS580 / ACS880 86 fault kodu, Türkçe neden + yapılacak, kaynak sayfası | ABB firmware kılavuzları |
 | SAP PM kopya kâğıdı | IW21, IW22/23, IE02, IE4N, IW31, IW32, IW41, IW28/38, MM01, CV01N/CV02N | Standart SAP PM akışı |
 
 ## APK indir
@@ -34,7 +34,8 @@ app/    Jetpack Compose arayüzü (Material 3), core'u kullanır
 ```
 
 ## Doğrulama durumu
-- [ ] Akım taşıma tabloları (B.52.2–B.52.12) basılı standart ile satır satır kontrol
+- [x] Akım tabloları bağımsız kaynakla çapraz kontrol (`AmpacityCrossCheckTest`): C-PVC-3, sıcaklık ve gruplama birebir; diğer sütunlar C.52.1 ile %3,1 içinde
+- [ ] Akım tablolarının basılı standart ile satır satır kontrolü (özellikle 300 mm²)
 - [ ] ABB kodları resmi 3AXD belge numaralı kılavuzla kontrol, `verified=true`
 - [ ] EPDK reaktif sınırları (%20 / %15) güncel mevzuatla kontrol
 
