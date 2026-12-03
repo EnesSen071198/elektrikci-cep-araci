@@ -1,0 +1,98 @@
+{
+  "note": "Parametre numaraları ABB'nin standart (ACS580) ve primary (ACS880) kontrol programı firmware kılavuzlarından derlendi; resmi ABB kütüphanesine erişilemediği için birebir doğrulanmadı. Sürücüdeki yazılım sürümüne göre numara ve adlar değişebilir: değiştirmeden önce panelde adı kontrol et. Varsayılan değerler makroya göre değiştiği için verilmedi.",
+  "sources": [
+    "ACS580 standard control program firmware manual (ABB), bölüm: Parameters",
+    "ACS880 primary control program firmware manual (ABB), bölüm: Parameters"
+  ],
+  "verified": false,
+  "steps": [
+    {
+      "title": "1. Hazırlık",
+      "params": [
+        {"id": "96.01", "name": "Language", "nameTr": "Panel dili", "hint": "Türkçe varsa seç; parametre adları kılavuzla eşleşsin diye İngilizce de tercih edilebilir.", "drives": ["ACS580", "ACS880"]},
+        {"id": "96.06", "name": "Parameter restore", "nameTr": "Parametreleri geri yükle", "hint": "Önceki ayarları bilmiyorsan fabrika ayarına dön (Restore defaults). Fieldbus ayarlarını da siler, dikkat.", "drives": ["ACS580", "ACS880"]},
+        {"id": "96.04", "name": "Macro select", "nameTr": "Makro seçimi", "hint": "Uygulamaya en yakın hazır I/O yapısı: ABB standard, 3-wire, Hand/Auto, PID… Makro, I/O ve referans kaynaklarını topluca ayarlar.", "drives": ["ACS580", "ACS880"]}
+      ]
+    },
+    {
+      "title": "2. Motor etiket verileri",
+      "params": [
+        {"id": "99.03", "name": "Motor type", "nameTr": "Motor tipi", "hint": "Asenkron (asynchronous) veya kalıcı mıknatıslı (PM).", "drives": ["ACS580", "ACS880"]},
+        {"id": "99.04", "name": "Motor control mode", "nameTr": "Motor kontrol modu", "hint": "Vector (DTC, önerilen) ya da Scalar (bir sürücüye birden çok motor, test, çok düşük güçlü motor).", "drives": ["ACS580", "ACS880"]},
+        {"id": "99.06", "name": "Motor nominal current", "nameTr": "Motor anma akımı", "hint": "Etiketteki akım, bağlantı tipine (Y/Δ) uygun değer.", "drives": ["ACS580", "ACS880"]},
+        {"id": "99.07", "name": "Motor nominal voltage", "nameTr": "Motor anma gerilimi", "hint": "Etiketteki gerilim, bağlantıya uygun (ör. 400 V Δ).", "drives": ["ACS580", "ACS880"]},
+        {"id": "99.08", "name": "Motor nominal frequency", "nameTr": "Motor anma frekansı", "hint": "50 Hz (etikete göre).", "drives": ["ACS580", "ACS880"]},
+        {"id": "99.09", "name": "Motor nominal speed", "nameTr": "Motor anma devri", "hint": "Etiketteki devir (ör. 1475 rpm). Senkron devri (1500) girme.", "drives": ["ACS580", "ACS880"]},
+        {"id": "99.10", "name": "Motor nominal power", "nameTr": "Motor anma gücü", "hint": "kW (etiketten).", "drives": ["ACS580", "ACS880"]},
+        {"id": "99.11", "name": "Motor nominal cos Φ", "nameTr": "Motor anma güç faktörü", "hint": "Etikette varsa gir; yoksa boş bırak.", "drives": ["ACS580", "ACS880"]},
+        {"id": "99.13", "name": "ID run requested", "nameTr": "Motor tanıma (ID run)", "hint": "Mümkünse Normal (motor yükten ayrılmış). Yük ayrılamıyorsa Reduced, en az Standstill. Vector modda şarttır.", "drives": ["ACS580", "ACS880"]}
+      ]
+    },
+    {
+      "title": "3. Start / stop ve referans",
+      "params": [
+        {"id": "19.11", "name": "Ext1/Ext2 selection", "nameTr": "Harici kontrol yeri 1/2 seçimi", "hint": "İki kontrol yeri (ör. pano / SCADA) arasında geçiş kaynağı.", "drives": ["ACS580", "ACS880"]},
+        {"id": "20.01", "name": "Ext1 commands", "nameTr": "Ext1 komut kaynağı", "hint": "In1 Start; In2 Dir, 3-wire, Fieldbus A, Embedded fieldbus vb.", "drives": ["ACS580", "ACS880"]},
+        {"id": "20.03", "name": "Ext1 in1 source", "nameTr": "Ext1 giriş 1 kaynağı", "hint": "Genelde DI1 (start).", "drives": ["ACS580", "ACS880"]},
+        {"id": "20.12", "name": "Run enable 1 source", "nameTr": "Çalışma izni kaynağı", "hint": "Acil stop / güvenlik zincirinin bağlandığı giriş. Test için Selected (sürekli izinli) yapıldıysa geri al.", "drives": ["ACS580", "ACS880"]},
+        {"id": "21.01", "name": "Start mode", "nameTr": "Kalkış modu", "hint": "Fast / Const time / Automatic. Dönen yüke kalkışta Automatic (flying start).", "drives": ["ACS580", "ACS880"]},
+        {"id": "21.03", "name": "Stop mode", "nameTr": "Duruş modu", "hint": "Coast (serbest duruş) veya Ramp (rampayla).", "drives": ["ACS580", "ACS880"]},
+        {"id": "22.11", "name": "Ext1 speed ref1", "nameTr": "Ext1 hız referansı 1", "hint": "Vector/hız kontrolünde referans kaynağı: AI1 scaled, Fieldbus, Panel…", "drives": ["ACS580", "ACS880"]},
+        {"id": "28.11", "name": "Ext1 frequency ref1", "nameTr": "Ext1 frekans referansı 1", "hint": "Scalar/frekans kontrolünde referans kaynağı.", "drives": ["ACS580"]}
+      ]
+    },
+    {
+      "title": "4. Rampalar ve sınırlar",
+      "params": [
+        {"id": "23.12", "name": "Acceleration time 1", "nameTr": "Hızlanma süresi 1", "hint": "0'dan 46.01'deki hıza çıkış süresi (s). Ağır yükte artır, aşırı akım arızasını azaltır.", "drives": ["ACS580", "ACS880"]},
+        {"id": "23.13", "name": "Deceleration time 1", "nameTr": "Yavaşlama süresi 1", "hint": "Çok kısa ise DC bara aşırı gerilim arızası çıkar; fren direnci yoksa uzat.", "drives": ["ACS580", "ACS880"]},
+        {"id": "28.72", "name": "Freq acceleration time 1", "nameTr": "Frekans hızlanma süresi 1", "hint": "Scalar modda kullanılan rampa (s).", "drives": ["ACS580"]},
+        {"id": "28.73", "name": "Freq deceleration time 1", "nameTr": "Frekans yavaşlama süresi 1", "hint": "Scalar modda kullanılan rampa (s).", "drives": ["ACS580"]},
+        {"id": "30.11", "name": "Minimum speed", "nameTr": "Minimum hız", "hint": "rpm. Ters yön istenmiyorsa 0 yap; negatif değer ters dönüşe izin verir.", "drives": ["ACS580", "ACS880"]},
+        {"id": "30.12", "name": "Maximum speed", "nameTr": "Maksimum hız", "hint": "rpm. Mekanik sınırı (pompa, fan, redüktör) aşma.", "drives": ["ACS580", "ACS880"]},
+        {"id": "30.13", "name": "Minimum frequency", "nameTr": "Minimum frekans", "hint": "Hz, scalar mod.", "drives": ["ACS580", "ACS880"]},
+        {"id": "30.14", "name": "Maximum frequency", "nameTr": "Maksimum frekans", "hint": "Hz, scalar mod.", "drives": ["ACS580", "ACS880"]},
+        {"id": "30.17", "name": "Maximum current", "nameTr": "Maksimum akım", "hint": "Sürücü çıkış akımı sınırı.", "drives": ["ACS580", "ACS880"]},
+        {"id": "46.01", "name": "Speed scaling", "nameTr": "Hız ölçekleme", "hint": "Rampa süreleri ve %100 fieldbus referansı bu hıza göre tanımlanır.", "drives": ["ACS580", "ACS880"]}
+      ]
+    },
+    {
+      "title": "5. Analog giriş / çıkış",
+      "params": [
+        {"id": "12.15", "name": "AI1 unit selection", "nameTr": "AI1 birim seçimi", "hint": "V veya mA. Kart üzerindeki jumper/anahtar ile aynı olmalı.", "drives": ["ACS580", "ACS880"]},
+        {"id": "12.17", "name": "AI1 min", "nameTr": "AI1 minimum", "hint": "4–20 mA için 4 mA.", "drives": ["ACS580", "ACS880"]},
+        {"id": "12.18", "name": "AI1 max", "nameTr": "AI1 maksimum", "hint": "20 mA.", "drives": ["ACS580", "ACS880"]},
+        {"id": "12.19", "name": "AI1 scaled at AI1 min", "nameTr": "AI1 min'deki ölçekli değer", "hint": "4 mA'ya karşılık gelen hız/frekans (ör. 0).", "drives": ["ACS580", "ACS880"]},
+        {"id": "12.20", "name": "AI1 scaled at AI1 max", "nameTr": "AI1 max'taki ölçekli değer", "hint": "20 mA'ya karşılık gelen hız/frekans (ör. 1500 rpm veya 50 Hz).", "drives": ["ACS580", "ACS880"]},
+        {"id": "13.12", "name": "AO1 source", "nameTr": "AO1 kaynağı", "hint": "Analog çıkışa verilecek sinyal (ör. motor akımı, hız).", "drives": ["ACS580", "ACS880"]},
+        {"id": "10.24", "name": "RO1 source", "nameTr": "Röle çıkışı 1 kaynağı", "hint": "Ready, Running, Fault vb. Varsayılan genelde Fault.", "drives": ["ACS580", "ACS880"]}
+      ]
+    },
+    {
+      "title": "6. Koruma ve izleme",
+      "params": [
+        {"id": "31.19", "name": "Motor phase loss", "nameTr": "Motor faz kaybı", "hint": "Fault seçili kalsın; yalnızca test için kapat.", "drives": ["ACS580", "ACS880"]},
+        {"id": "31.20", "name": "Earth fault", "nameTr": "Toprak arızası", "hint": "Fault seçili kalsın.", "drives": ["ACS580", "ACS880"]},
+        {"id": "35.11", "name": "Temperature 1 source", "nameTr": "Motor sıcaklık 1 kaynağı", "hint": "Termal model (estimated) veya PTC/KTY/Pt100 girişi.", "drives": ["ACS580", "ACS880"]},
+        {"id": "01.07", "name": "Motor current", "nameTr": "Motor akımı (izleme)", "hint": "Devreye almada etiket akımıyla karşılaştır.", "drives": ["ACS580", "ACS880"]},
+        {"id": "01.11", "name": "DC voltage", "nameTr": "DC bara gerilimi (izleme)", "hint": "400 V şebekede yaklaşık 540–560 V DC beklenir.", "drives": ["ACS580", "ACS880"]},
+        {"id": "04.01", "name": "Tripping fault", "nameTr": "Aktif arıza", "hint": "Kodu 'ABB Arıza Kodları' aracında ara.", "drives": ["ACS580", "ACS880"]}
+      ]
+    },
+    {
+      "title": "7. Modbus RTU (dahili fieldbus)",
+      "params": [
+        {"id": "58.01", "name": "Protocol enable", "nameTr": "Protokol etkinleştirme", "hint": "Modbus RTU.", "drives": ["ACS580", "ACS880"]},
+        {"id": "58.03", "name": "Node address", "nameTr": "Düğüm adresi", "hint": "Hattaki her sürücüde farklı (1–247).", "drives": ["ACS580", "ACS880"]},
+        {"id": "58.04", "name": "Baud rate", "nameTr": "Haberleşme hızı", "hint": "Master ile aynı (ör. 19,2 kbit/s).", "drives": ["ACS580", "ACS880"]},
+        {"id": "58.05", "name": "Parity", "nameTr": "Parite", "hint": "Master ile aynı (ör. 8 EVEN 1).", "drives": ["ACS580", "ACS880"]}
+      ]
+    },
+    {
+      "title": "8. Kaydet",
+      "params": [
+        {"id": "96.07", "name": "Parameter save manually", "nameTr": "Parametreleri elle kaydet", "hint": "Fieldbus ile yazılan değerler için Save; panelden yapılan değişiklikler otomatik kaydedilir. Yedek için panelden veya Drive Composer ile parametre dosyası al.", "drives": ["ACS580", "ACS880"]}
+      ]
+    }
+  ]
+}

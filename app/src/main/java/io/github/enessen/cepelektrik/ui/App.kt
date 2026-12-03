@@ -45,6 +45,7 @@ import androidx.compose.material.icons.outlined.SettingsInputComponent
 import androidx.compose.material.icons.outlined.Speed
 import androidx.compose.material.icons.outlined.SwapHoriz
 import androidx.compose.material.icons.outlined.TrendingDown
+import androidx.compose.material.icons.outlined.Tune
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.Icon
@@ -103,6 +104,7 @@ enum class Tool(
     EARTH("earth", "Topraklama", "Earthing / Zs", Icons.Outlined.Grass, Category.CALC),
     MOTOR("motor", "Motor Akımı", "Motor rated current", Icons.Outlined.SettingsInputComponent, Category.MOTOR),
     TROUBLE("trouble", "Motor Arıza Teşhisi", "Belirti → neden → kontrol", Icons.Outlined.Build, Category.MOTOR),
+    PARAMS("params", "ACS580/880 Devreye Alma", "Parametre rehberi: 99.xx, rampa, AI", Icons.Outlined.Tune, Category.MOTOR),
     FAULT("fault", "ABB Arıza Kodları", "ACS580 / ACS880", Icons.Outlined.ReportProblem, Category.MOTOR),
     ANALOG("analog", "4–20 mA Ölçek", "Scaling, PLC raw, NE 43", Icons.Outlined.Sensors, Category.AUTOMATION),
     INSULATION("insulation", "İzolasyon Direnci", "Megger: PI, DAR, 40 °C düzeltme", Icons.Outlined.Shield, Category.MAINTENANCE),
@@ -199,6 +201,7 @@ fun App() {
                     tool(Tool.SAP) { SapScreen() }
                     tool(Tool.INSULATION) { InsulationScreen() }
                     tool(Tool.CHECKLIST) { ChecklistScreen() }
+                    tool(Tool.PARAMS) { DriveParamScreen() }
                 }
             }
         }

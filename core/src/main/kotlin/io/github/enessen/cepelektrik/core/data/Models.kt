@@ -81,3 +81,25 @@ data class Checklist(
     val note: String = "",
     val items: List<String>,
 )
+
+/** ABB ACS580 / ACS880 devreye alma parametre rehberi. */
+@Serializable
+data class ParamGuide(
+    val note: String,
+    val sources: List<String>,
+    val verified: Boolean,
+    val steps: List<ParamStep>,
+)
+
+@Serializable
+data class ParamStep(val title: String, val params: List<DriveParam>)
+
+/** [drives]: parametrenin hangi sürücüde aynı numarayla bulunduğu ("ACS580", "ACS880"). */
+@Serializable
+data class DriveParam(
+    val id: String,
+    val name: String,
+    val nameTr: String,
+    val hint: String,
+    val drives: List<String>,
+)
