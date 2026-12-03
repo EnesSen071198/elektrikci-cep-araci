@@ -12,7 +12,9 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.outlined.BookmarkAdd
 import androidx.compose.material.icons.outlined.Info
+import androidx.compose.material.icons.outlined.Share
 import androidx.compose.material.icons.outlined.WarningAmber
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
@@ -83,7 +85,24 @@ fun ResultCard(title: String, lines: List<Pair<String, String>>) {
         modifier = Modifier.fillMaxWidth(),
     ) {
         Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
-            Text(title, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
+            val state = LocalAppState.current
+            val tool = LocalToolTitle.current
+            val context = androidx.compose.ui.platform.LocalContext.current
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Text(title, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold, modifier = Modifier.weight(1f))
+                if (tool.isNotEmpty()) {
+                    androidx.compose.material3.IconButton(onClick = {
+                        state.save(tool, title, lines)
+                        android.widget.Toast.makeText(context, "Geçmişe kaydedildi", android.widget.Toast.LENGTH_SHORT).show()
+                    }) { Icon(androidx.compose.material.icons.Icons.Outlined.BookmarkAdd, contentDescription = "Kaydet") }
+                    androidx.compose.material3.IconButton(onClick = {
+                        state.shareText(buildString {
+                            appendLine(tool); appendLine(title)
+                            lines.forEach { (k, v) -> appendLine(if (v.isBlank()) "• $k" else "• $k: $v") }
+                        })
+                    }) { Icon(androidx.compose.material.icons.Icons.Outlined.Share, contentDescription = "Paylaş") }
+                }
+            }
             lines.forEach { (k, v) ->
                 Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
                     Text(k, style = MaterialTheme.typography.bodyMedium, modifier = Modifier.weight(1f))

@@ -16,6 +16,7 @@ import androidx.compose.material.icons.outlined.Cable
 import androidx.compose.material.icons.outlined.ElectricMeter
 import androidx.compose.material.icons.outlined.FlashOn
 import androidx.compose.material.icons.outlined.Grass
+import androidx.compose.material.icons.outlined.History
 import androidx.compose.material.icons.outlined.ListAlt
 import androidx.compose.material.icons.outlined.Memory
 import androidx.compose.material.icons.outlined.Palette
@@ -59,36 +60,53 @@ enum class Tool(val route: String, val title: String, val subtitle: String, val 
 @Composable
 fun App() {
     CepTheme {
+        val context = androidx.compose.ui.platform.LocalContext.current
+        val appState = androidx.compose.runtime.remember { AppState(context.applicationContext) }
         val nav = rememberNavController()
         val entry by nav.currentBackStackEntryAsState()
         val current = Tool.entries.firstOrNull { it.route == entry?.destination?.route }
         Scaffold(
             topBar = {
                 TopAppBar(
-                    title = { Text(current?.title ?: "Elektrikçi Cep") },
+                    title = { Text(current?.title ?: if (entry?.destination?.route == "history") "Hesap Geçmişi" else "Elektrikçi Cep") },
+                    actions = {
+                        if (entry?.destination?.route != "history") {
+                            IconButton(onClick = { nav.navigate("history") }) {
+                                Icon(Icons.Outlined.History, contentDescription = "Hesap geçmişi")
+                            }
+                        }
+                    },
                     navigationIcon = {
-                        if (current != null) IconButton(onClick = { nav.popBackStack() }) {
+                        if (entry != null && entry?.destination?.route != "home") IconButton(onClick = { nav.popBackStack() }) {
                             Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Geri")
                         } else Icon(Icons.Outlined.Bolt, null, Modifier.padding(start = 12.dp))
                     },
                 )
             },
         ) { pad ->
+            androidx.compose.runtime.CompositionLocalProvider(LocalAppState provides appState) {
             NavHost(nav, startDestination = "home", modifier = Modifier.padding(pad)) {
+                composable("history") { HistoryScreen() }
                 composable("home") { Home { nav.navigate(it.route) } }
-                composable(Tool.CABLE.route) { CableScreen() }
-                composable(Tool.DROP.route) { VoltageDropScreen() }
-                composable(Tool.SHORT.route) { ShortCircuitScreen() }
-                composable(Tool.MOTOR.route) { MotorScreen() }
-                composable(Tool.ANALOG.route) { AnalogScreen() }
-                composable(Tool.COMP.route) { CompensationScreen() }
-                composable(Tool.EARTH.route) { EarthingScreen() }
-                composable(Tool.CONVERT.route) { ConverterScreen() }
-                composable(Tool.REF.route) { ReferenceScreen() }
-                composable(Tool.FAULT.route) { FaultCodeScreen() }
-                composable(Tool.SAP.route) { SapScreen() }
+                tool(Tool.CABLE) { CableScreen() }
+                tool(Tool.DROP) { VoltageDropScreen() }
+                tool(Tool.SHORT) { ShortCircuitScreen() }
+                tool(Tool.MOTOR) { MotorScreen() }
+                tool(Tool.ANALOG) { AnalogScreen() }
+                tool(Tool.COMP) { CompensationScreen() }
+                tool(Tool.EARTH) { EarthingScreen() }
+                tool(Tool.CONVERT) { ConverterScreen() }
+                tool(Tool.REF) { ReferenceScreen() }
+                tool(Tool.FAULT) { FaultCodeScreen() }
+                tool(Tool.SAP) { SapScreen() }
             }
         }
+    }
+}
+
+private fun androidx.navigation.NavGraphBuilder.tool(t: Tool, content: @Composable () -> Unit) {
+    composable(t.route) {
+        androidx.compose.runtime.CompositionLocalProvider(LocalToolTitle provides t.title) { content() }
     }
 }
 
