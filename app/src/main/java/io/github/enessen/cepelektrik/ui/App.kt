@@ -39,6 +39,7 @@ import androidx.compose.material.icons.outlined.ReportProblem
 import androidx.compose.material.icons.outlined.Search
 import androidx.compose.material.icons.outlined.Sensors
 import androidx.compose.material.icons.outlined.Settings
+import androidx.compose.material.icons.outlined.Shield
 import androidx.compose.material.icons.outlined.SettingsInputComponent
 import androidx.compose.material.icons.outlined.Speed
 import androidx.compose.material.icons.outlined.SwapHoriz
@@ -103,6 +104,7 @@ enum class Tool(
     TROUBLE("trouble", "Motor Arıza Teşhisi", "Belirti → neden → kontrol", Icons.Outlined.Build, Category.MOTOR),
     FAULT("fault", "ABB Arıza Kodları", "ACS580 / ACS880", Icons.Outlined.ReportProblem, Category.MOTOR),
     ANALOG("analog", "4–20 mA Ölçek", "Scaling, PLC raw, NE 43", Icons.Outlined.Sensors, Category.AUTOMATION),
+    INSULATION("insulation", "İzolasyon Direnci", "Megger: PI, DAR, 40 °C düzeltme", Icons.Outlined.Shield, Category.MAINTENANCE),
     SAP("sap", "SAP PM", "İşlem kodu kopya kâğıdı", Icons.Outlined.Inventory2, Category.MAINTENANCE),
     CONVERT("convert", "Birim Çevirici", "kW↔HP, AWG, renk kodu", Icons.Outlined.SwapHoriz, Category.REFERENCE),
     REF("ref", "IP / IK / Renkler", "Koruma sınıfı, kablo renkleri", Icons.Outlined.Palette, Category.REFERENCE),
@@ -193,6 +195,7 @@ fun App() {
                     tool(Tool.REF) { ReferenceScreen() }
                     tool(Tool.FAULT) { FaultCodeScreen() }
                     tool(Tool.SAP) { SapScreen() }
+                    tool(Tool.INSULATION) { InsulationScreen() }
                 }
             }
         }
