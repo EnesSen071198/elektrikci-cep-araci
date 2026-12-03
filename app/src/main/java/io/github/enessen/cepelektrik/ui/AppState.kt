@@ -21,6 +21,18 @@ class AppState(private val context: Context) {
     private val history = HistoryStore(File(context.filesDir, "history.json"))
     private val favStore = KeySetStore(File(context.filesDir, "favorites.txt"))
 
+    private val prefs = context.getSharedPreferences("ayarlar", Context.MODE_PRIVATE)
+
+    enum class ThemeMode { SYSTEM, LIGHT, DARK }
+
+    val theme = mutableStateOf(
+        runCatching { ThemeMode.valueOf(prefs.getString("tema", null) ?: "SYSTEM") }.getOrDefault(ThemeMode.SYSTEM),
+    )
+    val lang = mutableStateOf(runCatching { Lang.valueOf(prefs.getString("dil", null) ?: "TR") }.getOrDefault(Lang.TR))
+
+    fun setTheme(t: ThemeMode) { theme.value = t; prefs.edit().putString("tema", t.name).apply() }
+    fun setLang(l: Lang) { lang.value = l; prefs.edit().putString("dil", l.name).apply() }
+
     val entries = mutableStateOf(history.load())
     val favorites = mutableStateOf(favStore.load())
 

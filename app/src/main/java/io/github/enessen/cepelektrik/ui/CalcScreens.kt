@@ -156,7 +156,7 @@ fun MotorScreen() = ScreenColumn {
     Note("Termik röle ayarı etiket akımına (In) göre yapılır, hesaplanan değere göre değil.", warning = true)
 
     HorizontalDivider()
-    Text("Yol verme ve ekipman seçimi", style = MaterialTheme.typography.titleMedium)
+    Text(tx("Yol verme ve ekipman seçimi"), style = MaterialTheme.typography.titleMedium)
     var method by rememberSaveable { mutableStateOf(MotorStarter.Method.DOL) }
     var duty by rememberSaveable { mutableStateOf(MotorStarter.Duty.NORMAL) }
     var heavyStart by rememberSaveable { mutableStateOf(false) }
@@ -200,7 +200,7 @@ fun CompensationScreen() = ScreenColumn {
     val kwh = rememberField("")
     val kvarh = rememberField("")
 
-    Text("Kondansatör gücü", style = MaterialTheme.typography.titleMedium)
+    Text(tx("Kondansatör gücü"), style = MaterialTheme.typography.titleMedium)
     NumberField("Aktif güç P", p, "kW")
     NumberField("Mevcut cos φ1", c1)
     NumberField("Hedef cos φ2", c2)
@@ -222,7 +222,7 @@ fun CompensationScreen() = ScreenColumn {
     }.onFailure { if (it !is NullPointerException) ErrorText(it.message ?: "Hesaplanamadı") }
 
     HorizontalDivider()
-    Text("Sayaç / fatura kontrolü", style = MaterialTheme.typography.titleMedium)
+    Text(tx("Sayaç / fatura kontrolü"), style = MaterialTheme.typography.titleMedium)
     NumberField("Aktif enerji", kwh, "kWh")
     NumberField("Endüktif reaktif enerji", kvarh, "kVArh")
     safeCalc { Compensation.fromMeter(kwh.value.toNum()!!, kvarh.value.toNum()!!) }.onSuccess { m ->
@@ -256,7 +256,7 @@ fun EarthingScreen() = ScreenColumn {
     val zs = rememberField("")
     var curve by rememberSaveable { mutableStateOf(Earthing.McbCurve.C) }
 
-    Text("Çubuk / şerit elektrot", style = MaterialTheme.typography.titleMedium)
+    Text(tx("Çubuk / şerit elektrot"), style = MaterialTheme.typography.titleMedium)
     NumberField("Toprak özdirenci ρ", rho, "Ω·m")
     Note(Earthing.TYPICAL_SOIL_RESISTIVITY.joinToString(" · ") { "${it.first} ≈ ${it.second.fmt(0)}" })
     NumberField("Çubuk boyu L", l, "m")
@@ -273,13 +273,13 @@ fun EarthingScreen() = ScreenColumn {
         .onSuccess { ResultCard("Şerit ≈ ${it.fmt(1)} Ω", emptyList()) }
 
     HorizontalDivider()
-    Text("TT sistemi: RA · IΔn ≤ 50 V", style = MaterialTheme.typography.titleMedium)
+    Text(tx("TT sistemi: RA · IΔn ≤ 50 V"), style = MaterialTheme.typography.titleMedium)
     NumberField("Kaçak akım rölesi IΔn", idn, "mA")
     safeCalc { Earthing.ttMaxEarthResistance(idn.value.toNum()!!) }
         .onSuccess { ResultCard("RA ≤ ${it.fmt(0)} Ω", emptyList()) }
 
     HorizontalDivider()
-    Text("TN sistemi: Zs ≤ U0 / Ia", style = MaterialTheme.typography.titleMedium)
+    Text(tx("TN sistemi: Zs ≤ U0 / Ia"), style = MaterialTheme.typography.titleMedium)
     NumberField("U0 (faz-nötr)", u0, "V")
     NumberField("MCB anma akımı In", inA, "A")
     ChoiceRow("MCB eğrisi", Earthing.McbCurve.entries, curve, { it.name }) { curve = it }

@@ -22,6 +22,11 @@ private val Dark = darkColorScheme(
 )
 
 @Composable
-fun CepTheme(content: @Composable () -> Unit) {
-    MaterialTheme(colorScheme = if (isSystemInDarkTheme()) Dark else Light, content = content)
+fun CepTheme(mode: AppState.ThemeMode = AppState.ThemeMode.SYSTEM, content: @Composable () -> Unit) {
+    val dark = when (mode) {
+        AppState.ThemeMode.SYSTEM -> isSystemInDarkTheme()
+        AppState.ThemeMode.LIGHT -> false
+        AppState.ThemeMode.DARK -> true
+    }
+    MaterialTheme(colorScheme = if (dark) Dark else Light, content = content)
 }

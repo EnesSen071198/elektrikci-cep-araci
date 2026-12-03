@@ -24,7 +24,7 @@ fun ReferenceScreen() = ScreenColumn {
     OutlinedTextField(
         value = ip.value,
         onValueChange = { ip.value = it },
-        label = { Text("IP kodu çöz (ör. IP65, IPX5)") },
+        label = { Text(tx("IP kodu çöz (ör. IP65, IPX5)")) },
         singleLine = true,
         keyboardOptions = KeyboardOptions(capitalization = KeyboardCapitalization.Characters),
         modifier = Modifier.fillMaxWidth(),

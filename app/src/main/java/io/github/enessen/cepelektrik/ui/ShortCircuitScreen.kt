@@ -31,13 +31,13 @@ fun ShortCircuitScreen() = ScreenColumn {
     val t = rememberField("0,1")
     var load by rememberSaveable { mutableStateOf(ProtectionSelector.Load.GENERAL) }
 
-    Text("Kaynak (trafo)", style = MaterialTheme.typography.titleMedium)
+    Text(tx("Kaynak (trafo)"), style = MaterialTheme.typography.titleMedium)
     NumberField("Trafo gücü Sn", kva, "kVA")
     NumberField("Kısa devre gerilimi uk", uk, "%")
     NumberField("Yük kayıpları Pk (opsiyonel)", pk, "W")
     NumberField("OG şebeke kısa devre gücü", ssc, "MVA")
 
-    Text("Kablo (trafodan arıza noktasına)", style = MaterialTheme.typography.titleMedium)
+    Text(tx("Kablo (trafodan arıza noktasına)"), style = MaterialTheme.typography.titleMedium)
     ChoiceRow("İletken", Conductor.entries, cond, { it.label }) { cond = it }
     NumberField("Uzunluk", len, "m")
     NumberField("Faz kesiti", s, "mm²")
@@ -65,7 +65,7 @@ fun ShortCircuitScreen() = ScreenColumn {
     }.onFailure { if (it !is NullPointerException) ErrorText(it.message ?: "Hesaplanamadı") }
 
     HorizontalDivider()
-    Text("Koruma cihazı seçimi (MCB / MCCB)", style = MaterialTheme.typography.titleMedium)
+    Text(tx("Koruma cihazı seçimi (MCB / MCCB)"), style = MaterialTheme.typography.titleMedium)
     NumberField("Tasarım akımı Ib", ib, "A")
     NumberField("Kablo Iz (opsiyonel, Kablo Kesiti ekranından)", iz, "A")
     ChoiceRow("Yük tipi", ProtectionSelector.Load.entries, load, { it.label }) { load = it }
@@ -84,7 +84,7 @@ fun ShortCircuitScreen() = ScreenColumn {
     }
 
     HorizontalDivider()
-    Text("Kısa devre ısıl dayanımı", style = MaterialTheme.typography.titleMedium)
+    Text(tx("Kısa devre ısıl dayanımı"), style = MaterialTheme.typography.titleMedium)
     ChoiceRow("Yalıtım", AmpacityTables.Insulation.entries, ins, { it.label }) { ins = it }
     NumberField("Açma süresi t", t, "s")
     sc.onSuccess { r ->
