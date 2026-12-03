@@ -18,6 +18,7 @@ import androidx.compose.material.icons.outlined.FlashOn
 import androidx.compose.material.icons.outlined.Grass
 import androidx.compose.material.icons.outlined.ListAlt
 import androidx.compose.material.icons.outlined.Memory
+import androidx.compose.material.icons.outlined.Palette
 import androidx.compose.material.icons.outlined.Sensors
 import androidx.compose.material.icons.outlined.SwapHoriz
 import androidx.compose.material.icons.outlined.SettingsInputComponent
@@ -49,6 +50,7 @@ enum class Tool(val route: String, val title: String, val subtitle: String, val 
     COMP("comp", "Kompanzasyon", "Power factor (cos φ)", Icons.Outlined.ElectricMeter),
     EARTH("earth", "Topraklama", "Earthing / Zs", Icons.Outlined.Grass),
     CONVERT("convert", "Birim Çevirici", "kW↔HP, AWG, renk kodu", Icons.Outlined.SwapHoriz),
+    REF("ref", "IP / IK / Renkler", "Koruma sınıfı, kablo renkleri", Icons.Outlined.Palette),
     FAULT("fault", "ABB Arıza Kodları", "ACS580 / ACS880", Icons.Outlined.Memory),
     SAP("sap", "SAP PM", "İşlem kodu kopya kâğıdı", Icons.Outlined.ListAlt),
 }
@@ -82,6 +84,7 @@ fun App() {
                 composable(Tool.COMP.route) { CompensationScreen() }
                 composable(Tool.EARTH.route) { EarthingScreen() }
                 composable(Tool.CONVERT.route) { ConverterScreen() }
+                composable(Tool.REF.route) { ReferenceScreen() }
                 composable(Tool.FAULT.route) { FaultCodeScreen() }
                 composable(Tool.SAP.route) { SapScreen() }
             }
