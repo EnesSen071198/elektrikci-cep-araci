@@ -42,3 +42,28 @@ data class SapTransaction(
     val pitfalls: List<String> = emptyList(),
     val related: List<String> = emptyList(),
 )
+
+/** Motor arıza teşhisi: belirti → olası neden → sahada kontrol. */
+@Serializable
+data class TroubleGuide(
+    val note: String,
+    val sources: List<String>,
+    val symptoms: List<Symptom>,
+)
+
+@Serializable
+data class Symptom(
+    val id: String,
+    val title: String,
+    val titleEn: String,
+    val causes: List<Cause>,
+)
+
+/** [source] standart/kılavuz adıdır; "Saha pratiği" yazanlar bir standarda dayanmaz. */
+@Serializable
+data class Cause(
+    val cause: String,
+    val checks: List<String>,
+    val fix: String,
+    val source: String,
+)
