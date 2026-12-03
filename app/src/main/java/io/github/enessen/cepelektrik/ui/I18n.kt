@@ -143,4 +143,9 @@ private val EN: Map<String, String> = mapOf(
     // Ayarlar
     "Tema" to "Theme", "Sistem" to "System", "Açık" to "Light", "Koyu" to "Dark", "Dil" to "Language",
     "Hakkında" to "About",
+    "Sorumluluk reddi" to "Disclaimer", "Anladım" to "I understand",
+    DISCLAIMER to "This app is for pre-sizing and quick field reference. Results do not replace design approval, " +
+        "measurement, manufacturer data or a qualified engineer's decision. Tables and fault codes are given with their " +
+        "sources; check the original standard and manual for critical work. Electrical work must only be done by " +
+        "qualified persons with the supply isolated and safety measures in place.",
 )

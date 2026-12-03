@@ -30,6 +30,9 @@ class AppState(private val context: Context) {
     )
     val lang = mutableStateOf(runCatching { Lang.valueOf(prefs.getString("dil", null) ?: "TR") }.getOrDefault(Lang.TR))
 
+    val disclaimerAccepted = mutableStateOf(prefs.getBoolean("sorumluluk_kabul", false))
+    fun acceptDisclaimer() { disclaimerAccepted.value = true; prefs.edit().putBoolean("sorumluluk_kabul", true).apply() }
+
     fun setTheme(t: ThemeMode) { theme.value = t; prefs.edit().putString("tema", t.name).apply() }
     fun setLang(l: Lang) { lang.value = l; prefs.edit().putString("dil", l.name).apply() }
 

@@ -66,6 +66,8 @@ fun App() {
     val lang by appState.lang
     CepTheme(themeMode) {
         androidx.compose.runtime.CompositionLocalProvider(LocalAppState provides appState, LocalLang provides lang) {
+            val accepted by appState.disclaimerAccepted
+            if (!accepted) DisclaimerDialog { appState.acceptDisclaimer() }
             val nav = rememberNavController()
             val entry by nav.currentBackStackEntryAsState()
             val route = entry?.destination?.route
@@ -153,3 +155,19 @@ private fun Home(open: (Tool) -> Unit) {
         }
     }
 }
+
+@Composable
+private fun DisclaimerDialog(onAccept: () -> Unit) {
+    androidx.compose.material3.AlertDialog(
+        onDismissRequest = {},
+        title = { Text(tx("Sorumluluk reddi")) },
+        text = { Text(tx(DISCLAIMER)) },
+        confirmButton = { androidx.compose.material3.TextButton(onClick = onAccept) { Text(tx("Anladım")) } },
+    )
+}
+
+const val DISCLAIMER =
+    "Bu uygulama ön boyutlandırma ve sahada hızlı başvuru içindir. Sonuçlar; proje onayı, ölçüm, " +
+        "üretici kataloğu ve yetkili mühendis kararı yerine geçmez. Tablolar ve arıza kodları kaynaklarıyla " +
+        "birlikte verilmiştir; kritik işlerde asıl standart ve kılavuzla kontrol et. " +
+        "Elektrik işleri yalnızca yetkili kişilerce, enerji kesilip güvenlik önlemleri alınarak yapılmalıdır."
