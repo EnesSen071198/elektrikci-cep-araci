@@ -69,7 +69,7 @@ fun NumberField(label: String, state: MutableState<String>, unit: String = "") {
 @Composable
 fun <T> ChoiceRow(label: String, options: List<T>, selected: T, text: (T) -> String, onSelect: (T) -> Unit) {
     Column {
-        Text(tx(label), style = MaterialTheme.typography.labelLarge)
+        if (label.isNotEmpty()) Text(tx(label), style = MaterialTheme.typography.labelLarge)
         FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             options.forEach { o ->
                 FilterChip(selected = o == selected, onClick = { onSelect(o) }, label = { Text(tx(text(o))) })
