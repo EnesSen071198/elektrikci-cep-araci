@@ -12,6 +12,7 @@ import androidx.compose.foundation.lazy.grid.items
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.outlined.Bolt
+import androidx.compose.material.icons.outlined.Build
 import androidx.compose.material.icons.outlined.Cable
 import androidx.compose.material.icons.outlined.ElectricMeter
 import androidx.compose.material.icons.outlined.FlashOn
@@ -48,6 +49,7 @@ enum class Tool(val route: String, val title: String, val subtitle: String, val 
     DROP("drop", "Gerilim Düşümü", "Voltage drop", Icons.Outlined.TrendingDown),
     SHORT("short", "Kısa Devre & Şalter", "Isc, MCB / MCCB", Icons.Outlined.FlashOn),
     MOTOR("motor", "Motor Akımı", "Motor rated current", Icons.Outlined.SettingsInputComponent),
+    TROUBLE("trouble", "Motor Arıza Teşhisi", "Belirti → neden → kontrol", Icons.Outlined.Build),
     ANALOG("analog", "4–20 mA Ölçek", "Scaling, PLC raw, NE 43", Icons.Outlined.Sensors),
     COMP("comp", "Kompanzasyon", "Power factor (cos φ)", Icons.Outlined.ElectricMeter),
     EARTH("earth", "Topraklama", "Earthing / Zs", Icons.Outlined.Grass),
@@ -116,6 +118,7 @@ fun App() {
                     tool(Tool.DROP) { VoltageDropScreen() }
                     tool(Tool.SHORT) { ShortCircuitScreen() }
                     tool(Tool.MOTOR) { MotorScreen() }
+                    tool(Tool.TROUBLE) { TroubleshootScreen() }
                     tool(Tool.ANALOG) { AnalogScreen() }
                     tool(Tool.COMP) { CompensationScreen() }
                     tool(Tool.EARTH) { EarthingScreen() }

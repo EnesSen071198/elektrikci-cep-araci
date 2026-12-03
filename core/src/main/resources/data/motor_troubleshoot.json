@@ -1,0 +1,218 @@
+{
+  "note": "Sıra önemlidir: önce en olası ve en kolay kontrol edilen nedenler. Ölçümden önce enerjiyi kes, kilitle-etiketle (LOTO) ve gerilim yokluğunu doğrula. Kaynağı 'Saha pratiği' olan maddeler bir standarda değil, yaygın bakım uygulamasına dayanır.",
+  "sources": [
+    "IEC 60034-1: Döner elektrik makineleri, anma değerleri (gerilim/frekans bölgeleri A ve B, madde 7.3)",
+    "IEC 60034-26: Gerilim dengesizliğinin asenkron motorlara etkisi",
+    "NEMA MG 1, madde 14.36: Gerilim dengesizliğinde güç düşürme (derating)",
+    "IEEE 43-2013: Döner makinelerde izolasyon direnci testi",
+    "ABB Technical guide No. 5: Bearing currents in modern AC drive systems",
+    "Saha pratiği: yaygın bakım uygulaması, standarda dayanmaz"
+  ],
+  "symptoms": [
+    {
+      "id": "isinma",
+      "title": "Motor ısınıyor / termik atıyor",
+      "titleEn": "Motor overheating / overload trips",
+      "causes": [
+        {
+          "cause": "Aşırı yük (mekanik yük motor gücünü aşıyor)",
+          "checks": ["Üç fazın akımını pens ampermetreyle ölç, etiket akımıyla (In) karşılaştır", "Yükü kontrol et: sıkışan rulman, kayış gerginliği, pompa/fan çalışma noktası, redüktör"],
+          "fix": "Mekanik sorunu gider; yük kalıcı olarak yüksekse motor gücünü yeniden seç.",
+          "source": "Saha pratiği"
+        },
+        {
+          "cause": "Gerilim dengesizliği veya faz kaybı",
+          "checks": ["Klemenste üç faz arası gerilimi ölç; dengesizlik % = maks. sapma / ortalama × 100", "%1'in üzerindeyse güç düşürme gerekir; bu ekrandaki dengesizlik hesabını kullan", "Sigorta, kontaktör kontağı ve klemens sıkılığını kontrol et (termal kamera faydalı)"],
+          "fix": "Gevşek bağlantı veya yanık kontağı düzelt; dengesizlik şebekedense tek fazlı yükleri dengele.",
+          "source": "NEMA MG 1, 14.36; IEC 60034-26"
+        },
+        {
+          "cause": "Gerilim veya frekans tolerans dışında",
+          "checks": ["Gerilimin anma değerinin ±%5'i, frekansın ±%2'si içinde olduğunu doğrula (Bölge A)"],
+          "fix": "Trafo kademesini veya besleme düşümünü kontrol et; kablo kesitini gerilim düşümü hesabıyla doğrula.",
+          "source": "IEC 60034-1, madde 7.3"
+        },
+        {
+          "cause": "Soğutma yetersiz",
+          "checks": ["Fan kapağı ve kanatlar sağlam mı, gövde kanatçıkları tozla kapanmış mı", "VFD ile düşük devirde uzun süre çalışıyorsa kendi fanı yetersiz kalır"],
+          "fix": "Temizle; düşük devirde sürekli çalışmada harici (cebri) fan ekle.",
+          "source": "Saha pratiği"
+        },
+        {
+          "cause": "Termik röle ayarı yanlış",
+          "checks": ["Termik ayarı etiket akımına (In) eşit mi? Yıldız-üçgende termik faz akımına (In/√3) ayarlanır"],
+          "fix": "Ayarı düzelt; 'Motor Akımı' aracındaki yol verme bölümüne bak.",
+          "source": "Saha pratiği"
+        },
+        {
+          "cause": "Sık kalkış (S1 dışında çalışma)",
+          "checks": ["Saatteki kalkış sayısını öğren; katalogdaki izin verilen kalkış sayısıyla karşılaştır"],
+          "fix": "Kalkış sayısını azalt veya yumuşak yolvericiye ya da VFD'ye geç.",
+          "source": "Saha pratiği"
+        }
+      ]
+    },
+    {
+      "id": "kalkmiyor",
+      "title": "Motor kalkmıyor / uğulduyor",
+      "titleEn": "Motor does not start / hums",
+      "causes": [
+        {
+          "cause": "Faz eksik (sigorta, kontaktör kontağı, kopuk kablo)",
+          "checks": ["Kontaktör çıkışında üç faz gerilimi ölç", "Motor klemensinde sargı direncini ölç: üç değer birbirine yakın olmalı"],
+          "fix": "Eksik fazı bul ve gider. Motor faz eksik çalıştıysa sargı izolasyonunu da test et.",
+          "source": "Saha pratiği"
+        },
+        {
+          "cause": "Mekanik sıkışma",
+          "checks": ["Enerji kesikken mili elle çevir", "Kaplini ayırıp motoru boşta dene"],
+          "fix": "Sıkışan rulmanı veya yükü onar.",
+          "source": "Saha pratiği"
+        },
+        {
+          "cause": "Kalkışta gerilim çok düşüyor",
+          "checks": ["Kalkış anında klemens gerilimini ölç", "Kalkış akımında (yaklaşık 6–8 × In) gerilim düşümünü hesapla"],
+          "fix": "Kablo kesitini büyüt; yumuşak yolverici veya VFD kullan.",
+          "source": "Saha pratiği"
+        },
+        {
+          "cause": "Klemens bağlantısı yanlış (yıldız/üçgen köprüleri)",
+          "checks": ["Etiket gerilimini (ör. 400 V Δ / 690 V Y) şebeke gerilimiyle karşılaştır, köprüleri kontrol et"],
+          "fix": "Köprüleri etiket ve şebeke gerilimine göre doğru bağla.",
+          "source": "Saha pratiği"
+        }
+      ]
+    },
+    {
+      "id": "titresim",
+      "title": "Titreşim yüksek",
+      "titleEn": "High vibration",
+      "causes": [
+        {
+          "cause": "Kaplin ayarsızlığı (misalignment)",
+          "checks": ["Lazer veya komparatörle hizalamayı ölç", "Eksenel yönde 2× devir frekansında titreşim varsa bu nedenden şüphelen"],
+          "fix": "Hizalamayı yap; şim kullan.",
+          "source": "Saha pratiği"
+        },
+        {
+          "cause": "Dengesizlik (fan, kasnak, rotor)",
+          "checks": ["Radyal yönde 1× devir frekansında baskın titreşim var mı", "Fan kanadında kırık veya birikmiş kir var mı"],
+          "fix": "Temizle veya balans yaptır.",
+          "source": "Saha pratiği"
+        },
+        {
+          "cause": "Yumuşak ayak (soft foot) veya gevşek bağlantı",
+          "checks": ["Ayak cıvatalarını tek tek gevşeterek komparatörle ölç; 0,05 mm'den fazla hareket şüphelidir"],
+          "fix": "Şimle düzelt ve cıvataları sık.",
+          "source": "Saha pratiği"
+        },
+        {
+          "cause": "Elektriksel kaynaklı (rotor çubuğu kırığı, hava aralığı eşitsizliği)",
+          "checks": ["Enerji kesildiği anda titreşim hemen kayboluyorsa kaynağı elektrikseldir", "Akımda kayma frekansında (slip) yan bantlar: akım imza analizi (MCSA)"],
+          "fix": "Motoru sargı/rotor kontrolü için atölyeye gönder.",
+          "source": "Saha pratiği"
+        }
+      ]
+    },
+    {
+      "id": "rulman",
+      "title": "Rulman sesi / rulman ısınıyor",
+      "titleEn": "Bearing noise / hot bearing",
+      "causes": [
+        {
+          "cause": "Yağlama hatası (az ya da fazla gres)",
+          "checks": ["Etiketteki gres tipi, miktarı ve periyodu ile karşılaştır", "Fazla gres de ısındırır; tahliye tapası açık mı"],
+          "fix": "Etiket değerine göre yağla; tahliye tapası açıkken çalıştır.",
+          "source": "Saha pratiği"
+        },
+        {
+          "cause": "Fazla kayış gerginliği veya radyal yük",
+          "checks": ["Kayış gerginliğini üretici değerine göre ölç"],
+          "fix": "Gerginliği ayarla.",
+          "source": "Saha pratiği"
+        },
+        {
+          "cause": "VFD kaynaklı rulman akımı (EDM, oluklaşma / fluting)",
+          "checks": ["Motor VFD ile mi besleniyor? Rulman sökülünce bilezikte çamaşır tahtası (fluting) izi var mı", "Mil-gövde gerilimini ölç", "Topraklama: motor-sürücü arası simetrik, ekranlı kablo ve 360° ekran bağlantısı var mı"],
+          "fix": "İzoleli N-tarafı rulman, mil topraklama fırçası, ortak mod filtresi ve doğru kablolama.",
+          "source": "ABB Technical guide No. 5"
+        }
+      ]
+    },
+    {
+      "id": "kacak",
+      "title": "Kaçak akım rölesi atıyor / izolasyon düşük",
+      "titleEn": "Earth leakage trip / low insulation",
+      "causes": [
+        {
+          "cause": "Sargı izolasyonu zayıflamış (nem, kir, yaşlanma)",
+          "checks": ["Megger ile 1 dk izolasyon direncini ölç; 40 °C'ye düzelt", "PI (10 dk/1 dk) ve DAR değerini hesapla: 'İzolasyon Direnci' aracına bak"],
+          "fix": "Nemliyse kurut (ısıtıcı veya düşük gerilimle ısıtma), sonra tekrar ölç. PI düşük kalıyorsa sargı bakımına gönder.",
+          "source": "IEEE 43-2013"
+        },
+        {
+          "cause": "Kablo veya klemens kutusunda kaçak",
+          "checks": ["Kabloyu motordan ayırıp kablo ile motoru ayrı ayrı ölç", "Klemens kutusunda su veya karbon izi var mı"],
+          "fix": "Hasarlı kabloyu değiştir; kutuyu temizle, conta ve rakoru yenile.",
+          "source": "Saha pratiği"
+        },
+        {
+          "cause": "VFD çıkışında yüksek frekanslı kaçak akım (RCD hassas)",
+          "checks": ["Sadece sürücü çalışırken mi atıyor? Uzun ekranlı kablo kapasitif kaçağı artırır", "RCD tipi B (veya sürücü üreticisinin önerdiği tip) mi?"],
+          "fix": "Uygun RCD tipini seç; EMC filtresi ve kablo boyunu üretici kılavuzuna göre kontrol et.",
+          "source": "Saha pratiği"
+        }
+      ]
+    },
+    {
+      "id": "devir",
+      "title": "Ters dönüyor / devir düşük",
+      "titleEn": "Wrong rotation / low speed",
+      "causes": [
+        {
+          "cause": "Faz sırası ters",
+          "checks": ["Faz sırası göstergesiyle kontrol et"],
+          "fix": "İki fazın yerini değiştir; VFD'de yön parametreyle de çevrilebilir.",
+          "source": "Saha pratiği"
+        },
+        {
+          "cause": "Aşırı yük nedeniyle kayma (slip) artmış",
+          "checks": ["Takometreyle devri ölç, etiket devriyle karşılaştır; akımı ölç"],
+          "fix": "'Motor ısınıyor' başlığındaki aşırı yük kontrollerini yap.",
+          "source": "Saha pratiği"
+        },
+        {
+          "cause": "Yıldız-üçgen geçişi olmuyor (motor yıldızda kalıyor)",
+          "checks": ["Zaman rölesi ayarı ve üçgen kontaktörünün çekip çekmediği"],
+          "fix": "Zaman rölesini ve üçgen kontaktör bobinini kontrol et.",
+          "source": "Saha pratiği"
+        }
+      ]
+    },
+    {
+      "id": "yildizucgen",
+      "title": "Yıldız-üçgen geçişinde atma / akım darbesi",
+      "titleEn": "Trip at star-delta changeover",
+      "causes": [
+        {
+          "cause": "Geçiş çok erken (motor yeterince hızlanmadan)",
+          "checks": ["Yıldızda devrin yaklaşık %75–80'ine ulaşma süresini gözle, zaman rölesini buna göre ayarla"],
+          "fix": "Zaman rölesi süresini artır.",
+          "source": "Saha pratiği"
+        },
+        {
+          "cause": "Geçiş arası (dead time) çok kısa: yıldız ve üçgen kontaktörü aynı anda kapalı kalıyor",
+          "checks": ["Kontaktörler arasında mekanik ve elektrik kilitleme var mı", "Yıldız-üçgen için özel zaman rölesinde 40–60 ms bekleme var mı"],
+          "fix": "Kilitlemeyi ve geçiş bekleme süresini düzelt.",
+          "source": "Saha pratiği"
+        },
+        {
+          "cause": "Üçgende faz sırası yanlış bağlanmış",
+          "checks": ["Geçişte ani akım çok yüksek ve motor yavaşlıyorsa U2-V2-W2 bağlantı sırasını kontrol et"],
+          "fix": "Üçgen kontaktörü çıkış sırasını şemaya göre düzelt.",
+          "source": "Saha pratiği"
+        }
+      ]
+    }
+  ]
+}

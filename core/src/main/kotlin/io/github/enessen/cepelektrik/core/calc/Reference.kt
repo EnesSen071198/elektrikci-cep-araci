@@ -137,4 +137,20 @@ object References {
             "Transmitter minimum besleme gerilimi cihaz etiketinden/kılavuzundan alınır",
         ),
     )
+
+    val UNBALANCE = CalcReference(
+        formulas = listOf(
+            "U_ort = (U12 + U23 + U31) / 3",
+            "Dengesizlik % = max|U − U_ort| / U_ort × 100",
+            "P_izin = P_n × k_düşürme",
+        ),
+        standards = listOf(
+            "NEMA MG 1, madde 14.36 ve Şekil 14-1 (güç düşürme eğrisi)",
+            "IEC 60034-26 (gerilim dengesizliğinin etkileri)",
+        ),
+        assumptions = listOf(
+            "Katsayılar grafikten okunmuştur (yaklaşık); kritik işte NEMA MG 1 Şekil 14-1 ile kontrol et",
+            "Küçük gerilim dengesizliği, motorda bunun 6–10 katı akım dengesizliği doğurabilir",
+        ),
+    )
 }
