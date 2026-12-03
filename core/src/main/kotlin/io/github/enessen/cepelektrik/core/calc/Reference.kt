@@ -120,4 +120,21 @@ object References {
             "VFD modeli seçimi üretici kataloğundan yapılır; uygulama yalnız minimum akımı verir",
         ),
     )
+
+    val ANALOG = CalcReference(
+        formulas = listOf(
+            "Değer = LRV + (I − 4)/16 · (URV − LRV)",
+            "Karekök: Değer = LRV + √((I − 4)/16) · (URV − LRV)",
+            "PLC: Değer = LRV + (raw − rawMin)/(rawMax − rawMin) · (URV − LRV)",
+            "R_max döngü = (U_besleme − U_min) / 20 mA",
+        ),
+        standards = listOf(
+            "IEC 60381-1 (analog akım sinyalleri 4–20 mA)",
+            "NAMUR NE 43 (arıza sinyal seviyeleri: 3,8–20,5 mA ölçüm, ≤3,6 / ≥21 mA arıza)",
+        ),
+        assumptions = listOf(
+            "Siemens S7 analog girişte 4–20 mA = 0–27648; diğer PLC'lerde kart kılavuzuna bak",
+            "Transmitter minimum besleme gerilimi cihaz etiketinden/kılavuzundan alınır",
+        ),
+    )
 }
