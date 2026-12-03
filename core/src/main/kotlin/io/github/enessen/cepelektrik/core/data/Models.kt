@@ -103,3 +103,18 @@ data class DriveParam(
     val hint: String,
     val drives: List<String>,
 )
+
+/** Anahtar–açıklama satırlarından oluşan kopya kâğıtları (PLC, haberleşme). */
+@Serializable
+data class CheatBook(val sheets: List<CheatSheet>)
+
+@Serializable
+data class CheatSheet(
+    val title: String,
+    val source: String,
+    val rows: List<CheatRow>,
+    val pitfalls: List<String> = emptyList(),
+)
+
+@Serializable
+data class CheatRow(val key: String, val text: String)

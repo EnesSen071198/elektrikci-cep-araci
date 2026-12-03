@@ -37,6 +37,7 @@ import androidx.compose.material.icons.outlined.Inventory2
 import androidx.compose.material.icons.outlined.Memory
 import androidx.compose.material.icons.outlined.Palette
 import androidx.compose.material.icons.outlined.ReportProblem
+import androidx.compose.material.icons.outlined.Router
 import androidx.compose.material.icons.outlined.Search
 import androidx.compose.material.icons.outlined.Sensors
 import androidx.compose.material.icons.outlined.Settings
@@ -109,6 +110,7 @@ enum class Tool(
     ANALOG("analog", "4–20 mA Ölçek", "Scaling, PLC raw, NE 43", Icons.Outlined.Sensors, Category.AUTOMATION),
     INSULATION("insulation", "İzolasyon Direnci", "Megger: PI, DAR, 40 °C düzeltme", Icons.Outlined.Shield, Category.MAINTENANCE),
     CHECKLIST("checklist", "Kontrol Listeleri", "LOTO, 5 kural, pano bakım", Icons.Outlined.Checklist, Category.MAINTENANCE),
+    AUTOMATION("automation", "PLC & Haberleşme", "S7, Modbus CRC, Profibus, Profinet", Icons.Outlined.Router, Category.AUTOMATION),
     SAP("sap", "SAP PM", "İşlem kodu kopya kâğıdı", Icons.Outlined.Inventory2, Category.MAINTENANCE),
     CONVERT("convert", "Birim Çevirici", "kW↔HP, AWG, renk kodu", Icons.Outlined.SwapHoriz, Category.REFERENCE),
     REF("ref", "IP / IK / Renkler", "Koruma sınıfı, kablo renkleri", Icons.Outlined.Palette, Category.REFERENCE),
@@ -202,6 +204,7 @@ fun App() {
                     tool(Tool.INSULATION) { InsulationScreen() }
                     tool(Tool.CHECKLIST) { ChecklistScreen() }
                     tool(Tool.PARAMS) { DriveParamScreen() }
+                    tool(Tool.AUTOMATION) { AutomationScreen() }
                 }
             }
         }
