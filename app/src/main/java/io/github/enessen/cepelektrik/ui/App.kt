@@ -14,6 +14,7 @@ import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.outlined.Bolt
 import androidx.compose.material.icons.outlined.Cable
 import androidx.compose.material.icons.outlined.ElectricMeter
+import androidx.compose.material.icons.outlined.FlashOn
 import androidx.compose.material.icons.outlined.Grass
 import androidx.compose.material.icons.outlined.ListAlt
 import androidx.compose.material.icons.outlined.Memory
@@ -40,6 +41,7 @@ import androidx.navigation.compose.rememberNavController
 enum class Tool(val route: String, val title: String, val subtitle: String, val icon: ImageVector) {
     CABLE("cable", "Kablo Kesiti", "Cable sizing", Icons.Outlined.Cable),
     DROP("drop", "Gerilim Düşümü", "Voltage drop", Icons.Outlined.TrendingDown),
+    SHORT("short", "Kısa Devre & Şalter", "Isc, MCB / MCCB", Icons.Outlined.FlashOn),
     MOTOR("motor", "Motor Akımı", "Motor rated current", Icons.Outlined.SettingsInputComponent),
     COMP("comp", "Kompanzasyon", "Power factor (cos φ)", Icons.Outlined.ElectricMeter),
     EARTH("earth", "Topraklama", "Earthing / Zs", Icons.Outlined.Grass),
@@ -70,6 +72,7 @@ fun App() {
                 composable("home") { Home { nav.navigate(it.route) } }
                 composable(Tool.CABLE.route) { CableScreen() }
                 composable(Tool.DROP.route) { VoltageDropScreen() }
+                composable(Tool.SHORT.route) { ShortCircuitScreen() }
                 composable(Tool.MOTOR.route) { MotorScreen() }
                 composable(Tool.COMP.route) { CompensationScreen() }
                 composable(Tool.EARTH.route) { EarthingScreen() }

@@ -83,4 +83,24 @@ object References {
         ),
         assumptions = listOf("Homojen toprak; paralel çubuklarda karşılıklı etki ihmal (ideal alt sınır)"),
     )
+
+    val SHORT_CIRCUIT = CalcReference(
+        formulas = listOf(
+            "Isc3 = U20 / (√3 · √(ΣR² + ΣX²))",
+            "Şebeke Za = U20²/Ssc · Trafo Ztr = uk·U20²/Sn · Kablo R = ρ20·L/S, X = 0,08 mΩ/m·L",
+            "TN min. hata: Ia = 0,8·U0·Sph / (ρ·(1+m)·L), m = Sph/SPE",
+            "Isıl dayanım: S ≥ I·√t / k",
+            "Seçim: Ib ≤ In ≤ Iz ve Icu ≥ Isc3",
+        ),
+        standards = listOf(
+            "IEC 60909-0 (kısa devre akımları), Schneider EIG bölüm G-4 / F-6.3",
+            "IEC 60364-4-43, madde 433.1 (aşırı yük), 434.5.2 ve Tablo 43A (k katsayısı)",
+            "IEC 60898-1 (MCB), IEC 60947-2 (MCCB)",
+        ),
+        assumptions = listOf(
+            "Trafo kayıpları girilmezse Rtr ≈ 0,3·Ztr",
+            "Maksimum Isc için ρ20 (18,51 mΩ·mm²/m Cu), minimum hata için ρ işletme (22,5)",
+            "Motor katkısı ihmal edildi",
+        ),
+    )
 }
