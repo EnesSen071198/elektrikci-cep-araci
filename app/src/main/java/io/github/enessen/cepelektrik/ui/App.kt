@@ -100,6 +100,7 @@ fun App() {
                 tool(Tool.FAULT) { FaultCodeScreen() }
                 tool(Tool.SAP) { SapScreen() }
             }
+            }
         }
     }
 }
