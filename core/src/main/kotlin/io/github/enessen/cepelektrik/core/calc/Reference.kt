@@ -153,4 +153,22 @@ object References {
             "Küçük gerilim dengesizliği, motorda bunun 6–10 katı akım dengesizliği doğurabilir",
         ),
     )
+
+    val INSULATION = CalcReference(
+        formulas = listOf(
+            "PI = R(10 dk) / R(1 dk)",
+            "DAR = R(60 s) / R(30 s)",
+            "R40 = Rt × 0,5^((40 − t) / 10)",
+        ),
+        standards = listOf(
+            "IEEE 43-2013: Tablo 1 (test gerilimi), Tablo 2 (min. PI), Tablo 3 (min. R1dk)",
+            "IEC 60364-6:2016, Tablo 6.1 (tesisat izolasyon direnci)",
+        ),
+        assumptions = listOf(
+            "Sıcaklık düzeltmesi IEEE 43'ün yaklaşık 'her 10 °C'de yarıya iner' kuralıdır",
+            "R1dk > 5000 MΩ ise PI anlamlı olmayabilir (IEEE 43)",
+            "PI/DAR sınıfları (Şüpheli/İyi/Çok iyi) endüstri pratiğidir, standart değildir",
+            "Ölçümden sonra sargıyı en az test süresi kadar topraklayarak deşarj et",
+        ),
+    )
 }
