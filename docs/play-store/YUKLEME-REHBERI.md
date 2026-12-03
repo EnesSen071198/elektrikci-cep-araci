@@ -9,7 +9,7 @@ Kontrol tarihi: 3 Aralık 2026. Play kuralları değişebiliyor; konsol farklı 
 | Mağaza metni, ikon, öne çıkan görsel, gizlilik politikası metni | Hazır | `docs/play-store/`, `docs/privacy-policy.md` |
 | İmzalı AAB | GitHub Actions (anahtarı sen ürettirirsin) | Actions → Release (Play) |
 | Geliştirici hesabı, kimlik doğrulama | Sen | play.google.com/console |
-| Telefon ekran görüntüleri | Sen | Telefonun |
+| Telefon ekran görüntüleri | Hazır (CI) | `docs/screenshots/` |
 | Gizlilik politikasını herkese açık URL'ye koymak | Sen | gist.github.com |
 | 12 test kullanıcısı × 14 gün kapalı test | Sen | Play Console → Test |
 
@@ -23,7 +23,7 @@ Kontrol tarihi: 3 Aralık 2026. Play kuralları değişebiliyor; konsol farklı 
 | Tam açıklama | `listing-tr.md` | ≤ 4000 karakter (~1235) |
 | Uygulama ikonu | `gorseller/ikon-512.png` | 512×512 PNG, ≤ 1 MB |
 | Öne çıkan görsel | `gorseller/one-cikan-1024x500.png` | 1024×500 PNG/JPG, saydamlık yok |
-| Telefon ekran görüntüleri | **Senden**: liste `listing-tr.md` sonunda | En az 2, en fazla 8; 9:16; kenar 320–3840 px |
+| Telefon ekran görüntüleri | Hazır: `docs/screenshots/` (8 adet, 1200×2400, CI'da otomatik üretilir) | En az 2, en fazla 8; kenar 320–3840 px |
 | Kategori | Uygulama → Araçlar (Tools) | |
 | İletişim e-postası | **Senden** (mağazada herkese görünür) | Zorunlu |
 | Gizlilik politikası URL'si | **Senden**: bkz. Adım 3 | Zorunlu |

@@ -1,0 +1,38 @@
+name: Ekran görüntüleri
+
+# Robolectric + Roborazzi ile uygulamanın ekran görüntülerini üretir ve docs/screenshots/ altına commitler.
+# README ve Play Store girişi bu dosyaları kullanır. Elle (Actions → Run workflow) veya ekran-* dallarına push ile çalışır.
+on:
+  workflow_dispatch:
+  push:
+    branches: ["v11-ekran", "ekran-*"]
+
+permissions:
+  contents: write
+
+jobs:
+  screenshots:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+      - uses: gradle/actions/setup-gradle@v4
+      - name: Ekran görüntüsü testleri
+        run: ./gradlew :app:testDebugUnitTest --tests '*ScreenshotTest*' --stacktrace
+      - name: Test raporu (hata olursa)
+        if: failure()
+        run: |
+          find app/build/test-results -name "*.xml" -exec grep -l "<failure" {} \; | head -3 | xargs -r sed -n '1,80p'
+      - name: docs/screenshots'a commitle
+        run: |
+          mkdir -p docs/screenshots
+          cp app/build/screenshots/*.png docs/screenshots/
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/screenshots
+          if git diff --cached --quiet; then echo "Değişiklik yok"; exit 0; fi
+          git commit -m "Ekran görüntülerini güncelle [skip ci]"
+          git push
