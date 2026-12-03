@@ -9,7 +9,7 @@ Kontrol tarihi: 3 Aralık 2026. Play kuralları değişebiliyor; konsol farklı 
 | Mağaza metni, ikon, öne çıkan görsel, gizlilik politikası metni | Hazır | `docs/play-store/`, `docs/privacy-policy.md` |
 | İmzalı AAB | GitHub Actions (anahtarı sen ürettirirsin) | Actions → Release (Play) |
 | Geliştirici hesabı, kimlik doğrulama | Sen | play.google.com/console |
-| Telefon ekran görüntüleri | Sen | Telefonun |
+| Telefon ekran görüntüleri | Hazır (CI) | `docs/screenshots/` |
 | Gizlilik politikasını herkese açık URL'ye koymak | Sen | gist.github.com |
 | 12 test kullanıcısı × 14 gün kapalı test | Sen | Play Console → Test |
 
