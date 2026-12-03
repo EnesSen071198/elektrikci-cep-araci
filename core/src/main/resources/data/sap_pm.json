@@ -1,0 +1,163 @@
+{
+  "note": "Standart SAP PM akışıdır. Bildirim/sipariş türleri, katalog kodları ve zorunlu alanlar fabrikanın SAP kurgusuna (customizing) göre değişir; kendi tesisindeki türleri buraya not et.",
+  "transactions": [
+    {
+      "code": "IW21",
+      "title": "Bakım bildirimi oluştur",
+      "titleEn": "Create PM Notification",
+      "whenToUse": "Sahada bir arıza, anormallik veya bakım ihtiyacı gördüğünde ilk kayıt. İş emrinden önce gelir.",
+      "steps": [
+        "Bildirim türünü seç (standartta M1 = Bakım talebi, M2 = Arıza bildirimi, M3 = Faaliyet raporu).",
+        "Kısa metin: ekipman + belirti, ör. 'P-201 pompa motoru aşırı ısınıyor'.",
+        "Teknik nesne: Fonksiyonel lokasyon (Functional Location) ve/veya Ekipman (Equipment) gir.",
+        "Arıza başlangıç tarihi/saati, 'Makine durdu' (Breakdown) işaretini gerekiyorsa işaretle.",
+        "Katalog kodları: Nesne parçası (Object part), Hasar (Damage), Neden (Cause) kodlarını seç.",
+        "Uzun metne ölçüm değerlerini yaz (akım, sıcaklık, titreşim, sürücü arıza kodu).",
+        "Kaydet; bildirim numarasını not al."
+      ],
+      "tips": [
+        "Sürücü arızasında ABB arıza kodunu (ör. 2310) uzun metne yaz: geçmiş analizi kolaylaşır.",
+        "Bildirimden doğrudan iş emri açılabilir (bildirim içinde 'Sipariş' düğmesi)."
+      ],
+      "pitfalls": [
+        "Yanlış teknik nesneye açılan bildirim, ekipman geçmişini (history) bozar.",
+        "Katalog kodlarını boş geçmek arıza istatistiği (MTBF/MTTR) üretmeyi imkânsız kılar."
+      ],
+      "related": ["IW22", "IW23", "IW28", "IW31"]
+    },
+    {
+      "code": "IW22 / IW23",
+      "title": "Bildirim değiştir / görüntüle",
+      "titleEn": "Change / Display Notification",
+      "whenToUse": "Açık bildirime bilgi eklemek, durumunu ilerletmek veya kapatmak için (IW22); sadece okumak için (IW23).",
+      "steps": [
+        "Bildirim numarasını gir.",
+        "Gerekli alanları/katalog kodlarını güncelle.",
+        "İş bitince 'Bildirimi tamamla' (Complete) ile kapat."
+      ],
+      "related": ["IW21", "IW28"]
+    },
+    {
+      "code": "IE02",
+      "title": "Ekipman ana verisini değiştir",
+      "titleEn": "Change Equipment",
+      "whenToUse": "Ekipmanın kendi bilgileri değişince: etiket değerleri, üretici, seri no, sınıflandırma karakteristikleri (kW, A, devir), belge bağlantıları.",
+      "steps": [
+        "Ekipman numarasını gir.",
+        "Genel (General) sekmesi: üretici, model, seri numarası, yapım yılı.",
+        "Sınıflandırma (Classification): motor gücü, nominal akım, IP sınıfı vb. karakteristikleri doldur.",
+        "Kaydet."
+      ],
+      "tips": ["Motor değişiminden sonra yeni motorun etiket değerlerini burada güncel tut."],
+      "pitfalls": [
+        "Ekipmanı başka lokasyona taşımak için Yapı (Structure) sekmesindeki alanı elle değiştirme: saha değişimi IE4N ile yapılır."
+      ],
+      "related": ["IE03", "IE4N", "CV01N"]
+    },
+    {
+      "code": "IE4N",
+      "title": "Ekipman tak / sök",
+      "titleEn": "Install / Dismantle Equipment",
+      "whenToUse": "Sahada fiziksel değişim: arızalı motoru söküp yedek motoru takmak. Ekipman, fonksiyonel lokasyon ve stok arasındaki hareketi kaydeder.",
+      "steps": [
+        "İşlem tipini seç: Sökme (Dismantle), Takma (Install) veya Değiştirme (Replace).",
+        "Sökülecek ekipmanı ve bulunduğu fonksiyonel lokasyonu gir.",
+        "Takılacak ekipmanı (seri numaralı yedek) gir; gerekiyorsa depo yeri/stok bilgisini ver.",
+        "Tarih ve saati sahadaki gerçek değişim zamanına göre gir.",
+        "Kaydet; ekipman geçmişinde sökme/takma kaydı oluşur."
+      ],
+      "pitfalls": [
+        "IE02 ile karıştırma: IE02 veriyi düzenler, IE4N fiziksel yer değişimini kaydeder.",
+        "Tarihi bugün bırakmak, geçmişe dönük arızalarda yanlış ekipmana maliyet yazılmasına yol açar."
+      ],
+      "related": ["IE02", "IW21"]
+    },
+    {
+      "code": "IW31",
+      "title": "Bakım iş emri oluştur",
+      "titleEn": "Create Maintenance Order",
+      "whenToUse": "Planlı veya arıza işi için işçilik, malzeme ve maliyet toplanacaksa.",
+      "steps": [
+        "Sipariş türünü seç (standartta PM01 = Genel bakım, PM02 = Önleyici bakım; tesisinde farklı olabilir).",
+        "Teknik nesne (fonksiyonel lokasyon / ekipman) ve kısa metni gir.",
+        "Operasyonlar (Operations) sekmesi: iş yeri (Work center), süre, kişi sayısı.",
+        "Bileşenler (Components): yedek malzemeleri ekle; stok kalemi (L) rezervasyon, stok dışı (N) satınalma talebi oluşturur.",
+        "Serbest bırak (Release) ve kaydet.",
+        "İş bitince IW41 ile teyit (Confirmation) gir, sonra IW32'de TECO (Teknik tamamlama) yap."
+      ],
+      "tips": ["Bildirimden açılan iş emri, bildirimle otomatik bağlanır; ayrı açmak yerine bunu tercih et."],
+      "pitfalls": ["Serbest bırakılmayan (CRTD durumdaki) iş emrine malzeme çıkışı ve teyit yapılamaz."],
+      "related": ["IW32", "IW33", "IW41", "IW38", "IW21"]
+    },
+    {
+      "code": "IW32",
+      "title": "Bakım iş emri değiştir",
+      "titleEn": "Change Maintenance Order",
+      "whenToUse": "Açık iş emrine operasyon/malzeme eklemek, serbest bırakmak, TECO yapmak.",
+      "steps": [
+        "İş emri numarasını gir.",
+        "Operasyon veya bileşen ekle/düzelt.",
+        "İş tamamlandıysa 'Teknik olarak tamamla' (TECO) ile kapat."
+      ],
+      "pitfalls": ["Açık rezervasyon veya satınalma talebi varken TECO yapmak açık kalemleri kapatır; önce kontrol et."],
+      "related": ["IW31", "IW33", "IW41"]
+    },
+    {
+      "code": "IW41",
+      "title": "İş emri teyidi",
+      "titleEn": "Order Confirmation",
+      "whenToUse": "Operasyon için harcanan gerçek süre/işçiliği girmek.",
+      "steps": [
+        "İş emri ve operasyon numarasını gir.",
+        "Gerçek çalışma süresini ve tarihleri gir.",
+        "Kesin teyit (Final confirmation) işaretini koy ve kaydet."
+      ],
+      "related": ["IW31", "IW32"]
+    },
+    {
+      "code": "IW28 / IW38",
+      "title": "Bildirim / iş emri listesi",
+      "titleEn": "Notification / Order List",
+      "whenToUse": "Açık işleri, ekipman bazlı geçmişi veya vardiya devrini listelemek (IW28/IW38 değiştir; IW29/IW39 görüntüle).",
+      "steps": [
+        "Durum (açık, devam eden, tamamlanan) ve tarih aralığını seç.",
+        "Fonksiyonel lokasyon veya iş yeri ile filtrele.",
+        "Listeyi Excel'e aktarmak için Dışa aktar (Export) kullan."
+      ],
+      "related": ["IW21", "IW31"]
+    },
+    {
+      "code": "MM01",
+      "title": "Malzeme ana verisi oluştur",
+      "titleEn": "Create Material Master",
+      "whenToUse": "Stokta tutulacak yeni yedek parça (ör. yeni tip rulman, sürücü fanı) için kod açmak.",
+      "steps": [
+        "Sektör (Industry sector) ve malzeme türünü seç (standartta yedek parça için ERSA).",
+        "Görünümleri (Views) seç: Temel veri, Satınalma, MRP, Depo, Muhasebe.",
+        "Kısa metni standart şablonla yaz: tip + ölçü + üretici kodu, ör. 'RULMAN 6205-2RS SKF'.",
+        "Temel ölçü birimi, malzeme grubu, üretim yeri (Plant) ve depo yerini gir.",
+        "Kaydet; malzeme numarasını iş emri bileşenlerinde kullan."
+      ],
+      "pitfalls": [
+        "Kod açmadan önce mevcut malzemeyi ara (MM03 / eşleştirme kodu): mükerrer kod en yaygın hatadır.",
+        "Birçok tesiste MM01 yetkisi yalnızca ana veri (MDM) ekibindedir; talep formu ile ilerle."
+      ],
+      "related": ["MM02", "MM03", "IW31"]
+    },
+    {
+      "code": "CV01N / CV02N",
+      "title": "Belge oluştur / değiştir (DMS)",
+      "titleEn": "Create / Change Document (Document Management System)",
+      "whenToUse": "Motor etiketi fotoğrafı, sürücü parametre yedeği, elektrik şeması gibi dosyaları ekipmana bağlamak.",
+      "steps": [
+        "Belge türünü (Document type) seç; CV01N belge numarası üretir.",
+        "Açıklama ve durum (Status) gir.",
+        "Orijinaller (Originals) bölümüne dosyayı ekle (PDF, fotoğraf, parametre dosyası).",
+        "Nesne bağlantıları (Object links) sekmesinde ekipman / fonksiyonel lokasyon / malzeme ile ilişkilendir.",
+        "Kaydet. Değişiklik için CV02N, görüntüleme için CV03N."
+      ],
+      "tips": ["Sürücü parametre yedeğini (Drive Composer çıktısı) devreye alma sonrası mutlaka buraya bağla."],
+      "related": ["CV03N", "IE02"]
+    }
+  ]
+}
