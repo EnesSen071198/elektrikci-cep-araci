@@ -38,8 +38,8 @@ jobs:
           SIGNING_STORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
           SIGNING_KEY_ALIAS: ${{ secrets.KEY_ALIAS || 'upload' }}
           SIGNING_KEY_PASSWORD: ${{ secrets.KEY_PASSWORD || secrets.KEYSTORE_PASSWORD }}
-          VERSION_CODE: ${{ github.run_number }}
-        run: ./gradlew :core:test :app:bundleRelease :app:assembleRelease --stacktrace
+        # Sürüm kodu 1, ilk AAB'yi üreten keygen workflow'una ayrıldı.
+        run: VERSION_CODE=$((GITHUB_RUN_NUMBER + 1)) ./gradlew :core:test :app:bundleRelease :app:assembleRelease --stacktrace
 
       - name: Dosyaları adlandır
         run: |

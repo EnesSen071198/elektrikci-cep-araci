@@ -1,8 +1,11 @@
-name: Yükleme anahtarı üret (bir kez)
+name: Yükleme anahtarı + ilk AAB (bir kez)
 
-# Bilgisayarına JDK kurmadan Play yükleme anahtarı (upload key) üretir.
+# Bilgisayarına JDK kurmadan Play yükleme anahtarı (upload key) üretir ve aynı çalışmada ilk imzalı AAB'yi derler.
 # Önce repo Secrets'a KEYSTORE_PASSWORD ekle (en az 8 karakter). İsteğe bağlı: KEY_ALIAS (varsayılan "upload").
-# Çıktı: 1 gün saklanan "upload-anahtari" artifact'i (upload.jks + upload.jks.b64.txt).
+# Çıktılar:
+#   elektrikci-cep-aab : Play Console'a yüklenecek elektrikci-cep.aab (sürüm kodu 1)
+#   upload-anahtari    : upload.jks + upload.jks.b64.txt (7 gün saklanır; indirip yedekle,
+#                        b64 içeriğini KEYSTORE_BASE64 secret'ı yap ki sonraki sürümler Release (Play)'den çıksın)
 # KEYSTORE_BASE64 zaten tanımlıysa çalışmaz; yanlışlıkla anahtar değişmesin diye.
 on:
   workflow_dispatch:
@@ -10,6 +13,7 @@ on:
       sertifika_adi:
         description: "Sertifikadaki ad (ör. Ad Soyad)"
         required: true
+        default: "Elektrikci Cep"
 
 permissions:
   contents: read
@@ -18,10 +22,12 @@ jobs:
   keygen:
     runs-on: ubuntu-latest
     steps:
+      - uses: actions/checkout@v4
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
           java-version: "17"
+      - uses: gradle/actions/setup-gradle@v4
 
       - name: Anahtarı üret
         env:
@@ -31,24 +37,41 @@ jobs:
           CN: ${{ inputs.sertifika_adi }}
         run: |
           if [ -n "$EXISTING" ]; then
-            echo "::error::KEYSTORE_BASE64 zaten tanımlı. Mevcut anahtarı kullan; yenisini üretmek için önce o secret'ı sil."
+            echo "::error::KEYSTORE_BASE64 zaten tanımlı. Release (Play) workflow'unu kullan; yeni anahtar için önce o secret'ı sil."
             exit 1
           fi
           if [ ${#STORE_PASS} -lt 8 ]; then
             echo "::error::KEYSTORE_PASSWORD secret'ı yok veya 8 karakterden kısa."
             exit 1
           fi
+          mkdir -p "$RUNNER_TEMP/anahtar"
           CN_SAFE=$(printf '%s' "$CN" | tr -d ',=+<>#;"\\')
-          keytool -genkeypair -keystore upload.jks -storetype PKCS12 -alias "$ALIAS" \
+          keytool -genkeypair -keystore "$RUNNER_TEMP/anahtar/upload.jks" -storetype PKCS12 -alias "$ALIAS" \
             -keyalg RSA -keysize 2048 -validity 10000 \
             -storepass:env STORE_PASS -dname "CN=$CN_SAFE, C=TR"
-          base64 -w0 upload.jks > upload.jks.b64.txt
-          keytool -list -keystore upload.jks -storepass:env STORE_PASS | grep -i fingerprint || true
+          base64 -w0 "$RUNNER_TEMP/anahtar/upload.jks" > "$RUNNER_TEMP/anahtar/upload.jks.b64.txt"
+          echo "SIGNING_STORE_FILE=$RUNNER_TEMP/anahtar/upload.jks" >> "$GITHUB_ENV"
+
+      - name: Test + imzalı AAB
+        env:
+          SIGNING_STORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+          SIGNING_KEY_ALIAS: ${{ secrets.KEY_ALIAS || 'upload' }}
+          SIGNING_KEY_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+          VERSION_CODE: "1"
+        run: |
+          ./gradlew :core:test :app:bundleRelease --stacktrace
+          cp app/build/outputs/bundle/release/app-release.aab elektrikci-cep.aab
+          jarsigner -verify elektrikci-cep.aab | tail -1
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: elektrikci-cep-aab
+          path: |
+            elektrikci-cep.aab
+            app/build/outputs/mapping/release/mapping.txt
 
       - uses: actions/upload-artifact@v4
         with:
           name: upload-anahtari
-          path: |
-            upload.jks
-            upload.jks.b64.txt
-          retention-days: 1
+          path: ${{ runner.temp }}/anahtar/
+          retention-days: 7

@@ -47,5 +47,5 @@ Adım adım rehber, form cevapları ve mağaza görselleri: [`docs/play-store/YU
 
 Kısaca:
 1. Secrets'a `KEYSTORE_PASSWORD` ekle.
-2. Actions → **Yükleme anahtarı üret (bir kez)** → artifact'ten `upload.jks`'yi yedekle, `.b64.txt` içeriğini `KEYSTORE_BASE64` secret'ı yap.
+2. Actions → **Yükleme anahtarı + ilk AAB (bir kez)** → ilk imzalı AAB ile birlikte artifact'ten `upload.jks`'yi yedekle, `.b64.txt` içeriğini `KEYSTORE_BASE64` secret'ı yap.
 3. Actions → **Release (Play)** (ya da `v*` etiketi) → `elektrikci-cep.aab` Play Console'a yüklenir.
