@@ -51,8 +51,8 @@ Repo private olduğu için GitHub'daki dosyanın linki çalışmaz.
 
 1. GitHub → repo → **Settings → Secrets and variables → Actions → New repository secret**
    - `KEYSTORE_PASSWORD`: en az 8 karakterlik güçlü bir parola. Parola yöneticine de kaydet.
-2. **Actions → "Yükleme anahtarı üret (bir kez)" → Run workflow** → sertifika adına adını yaz → çalıştır.
-3. Bitince çalışmanın altındaki **upload-anahtari** artifact'ini indir (1 gün sonra silinir). İçinde:
+2. **Actions → "Yükleme anahtarı + ilk AAB (bir kez)" → Run workflow** (ilk imzalı AAB de bu çalışmada çıkar) → sertifika adına adını yaz → çalıştır.
+3. Bitince çalışmanın altındaki **upload-anahtari** artifact'ini indir (7 gün sonra silinir). İçinde:
    - `upload.jks`: **anahtarın kendisi**. Google Drive + USB gibi 2 ayrı yere yedekle.
    - `upload.jks.b64.txt`: içindeki tek satırı kopyala → yeni secret `KEYSTORE_BASE64` olarak ekle.
 4. **Actions → Release (Play) → Run workflow** → bitince **elektrikci-cep-release** artifact'inde `elektrikci-cep.aab` var. Play'e yüklenecek dosya bu.
