@@ -14,6 +14,7 @@ import io.github.enessen.cepelektrik.core.calc.Compensation
 import io.github.enessen.cepelektrik.core.calc.Conductor
 import io.github.enessen.cepelektrik.core.calc.Earthing
 import io.github.enessen.cepelektrik.core.calc.MotorCurrent
+import io.github.enessen.cepelektrik.core.calc.MotorStarter
 import io.github.enessen.cepelektrik.core.calc.Phase
 import io.github.enessen.cepelektrik.core.calc.References
 import io.github.enessen.cepelektrik.core.calc.VoltageDrop
@@ -153,6 +154,40 @@ fun MotorScreen() = ScreenColumn {
     HorizontalDivider()
     FormulaCard(References.MOTOR)
     Note("Termik röle ayarı etiket akımına (In) göre yapılır, hesaplanan değere göre değil.", warning = true)
+
+    HorizontalDivider()
+    Text("Yol verme ve ekipman seçimi", style = MaterialTheme.typography.titleMedium)
+    var method by rememberSaveable { mutableStateOf(MotorStarter.Method.DOL) }
+    var duty by rememberSaveable { mutableStateOf(MotorStarter.Duty.NORMAL) }
+    var heavyStart by rememberSaveable { mutableStateOf(false) }
+    val nameplate = rememberField("")
+    NumberField("Etiket akımı In (boş = hesaplanan)", nameplate, "A")
+    ChoiceRow("Yöntem", MotorStarter.Method.entries, method, { it.label }) { method = it }
+    if (method == MotorStarter.Method.VFD) {
+        ChoiceRow("Yük tipi", MotorStarter.Duty.entries, duty, { it.label }) { duty = it }
+    } else {
+        ChoiceRow("Kalkış", listOf(false, true), heavyStart, { if (it) "Uzun / ağır kalkış" else "Normal kalkış" }) { heavyStart = it }
+    }
+    safeCalc {
+        val inA = nameplate.value.toNum() ?: MotorCurrent.calculate(
+            MotorCurrent.Input(p.value.toNum()!!, u.value.toNum()!!, cos.value.toNum()!!, eff.value.toNum()!! / 100.0, phase),
+        ).ratedCurrentA
+        MotorStarter.select(inA, method, duty, heavyStart)
+    }.onSuccess { r ->
+        ResultCard(
+            r.method.label,
+            buildList {
+                r.contactors.forEach { c ->
+                    add("${c.role} (${c.currentA.fmt(1)} A)" to (c.ratingA?.let { "AC-3 ≥ $it A" } ?: "> 630 A"))
+                }
+                r.overloadSettingA?.let { add("Termik ayarı Ir" to "${it.fmt(1)} A") }
+                r.startingCurrentRangeA?.let { add("Kalkış akımı" to "${it.start.fmt(0)}–${it.endInclusive.fmt(0)} A") }
+                r.vfdMinCurrentA?.let { add("Sürücü sürekli akımı" to "≥ ${it.fmt(1)} A") }
+            },
+        )
+        r.notes.forEach { Note(it) }
+    }.onFailure { if (it !is NullPointerException) ErrorText(it.message ?: "Hesaplanamadı") }
+    FormulaCard(References.MOTOR_STARTER)
 }
 
 @Composable

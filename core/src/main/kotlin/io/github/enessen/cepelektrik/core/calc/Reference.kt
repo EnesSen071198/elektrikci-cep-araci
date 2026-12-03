@@ -103,4 +103,21 @@ object References {
             "Motor katkısı ihmal edildi",
         ),
     )
+
+    val MOTOR_STARTER = CalcReference(
+        formulas = listOf(
+            "DOL: I_kontaktör = In, Ir = In",
+            "Y-Δ: I_K1 = I_K2 = In/√3 ≈ 0,58·In, I_K3 ≈ In/3, Ir = 0,58·In",
+            "Y-Δ kalkış akımı ve momenti ≈ DOL / 3",
+            "VFD: I_sürücü (ND veya HD) ≥ In",
+        ),
+        standards = listOf(
+            "IEC 60947-4-1 (kontaktör ve motor yol vericiler, AC-3 kategorisi, termik sınıfları 10/20/30)",
+            "IEC 61800-2 / -5-1 (ayarlanabilir hızlı sürücüler)",
+        ),
+        assumptions = listOf(
+            "Kontaktör basamakları tipik değerdir, üretici kataloğundaki AC-3 400 V değeriyle teyit et",
+            "VFD modeli seçimi üretici kataloğundan yapılır; uygulama yalnız minimum akımı verir",
+        ),
+    )
 }
