@@ -18,6 +18,7 @@ import androidx.compose.material.icons.outlined.FlashOn
 import androidx.compose.material.icons.outlined.Grass
 import androidx.compose.material.icons.outlined.ListAlt
 import androidx.compose.material.icons.outlined.Memory
+import androidx.compose.material.icons.outlined.Sensors
 import androidx.compose.material.icons.outlined.SwapHoriz
 import androidx.compose.material.icons.outlined.SettingsInputComponent
 import androidx.compose.material.icons.outlined.TrendingDown
@@ -44,6 +45,7 @@ enum class Tool(val route: String, val title: String, val subtitle: String, val 
     DROP("drop", "Gerilim Düşümü", "Voltage drop", Icons.Outlined.TrendingDown),
     SHORT("short", "Kısa Devre & Şalter", "Isc, MCB / MCCB", Icons.Outlined.FlashOn),
     MOTOR("motor", "Motor Akımı", "Motor rated current", Icons.Outlined.SettingsInputComponent),
+    ANALOG("analog", "4–20 mA Ölçek", "Scaling, PLC raw, NE 43", Icons.Outlined.Sensors),
     COMP("comp", "Kompanzasyon", "Power factor (cos φ)", Icons.Outlined.ElectricMeter),
     EARTH("earth", "Topraklama", "Earthing / Zs", Icons.Outlined.Grass),
     CONVERT("convert", "Birim Çevirici", "kW↔HP, AWG, renk kodu", Icons.Outlined.SwapHoriz),
@@ -76,6 +78,7 @@ fun App() {
                 composable(Tool.DROP.route) { VoltageDropScreen() }
                 composable(Tool.SHORT.route) { ShortCircuitScreen() }
                 composable(Tool.MOTOR.route) { MotorScreen() }
+                composable(Tool.ANALOG.route) { AnalogScreen() }
                 composable(Tool.COMP.route) { CompensationScreen() }
                 composable(Tool.EARTH.route) { EarthingScreen() }
                 composable(Tool.CONVERT.route) { ConverterScreen() }
