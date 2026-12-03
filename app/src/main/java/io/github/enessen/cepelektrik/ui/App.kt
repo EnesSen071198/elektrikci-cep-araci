@@ -18,6 +18,7 @@ import androidx.compose.material.icons.outlined.FlashOn
 import androidx.compose.material.icons.outlined.Grass
 import androidx.compose.material.icons.outlined.ListAlt
 import androidx.compose.material.icons.outlined.Memory
+import androidx.compose.material.icons.outlined.SwapHoriz
 import androidx.compose.material.icons.outlined.SettingsInputComponent
 import androidx.compose.material.icons.outlined.TrendingDown
 import androidx.compose.material3.Card
@@ -45,6 +46,7 @@ enum class Tool(val route: String, val title: String, val subtitle: String, val 
     MOTOR("motor", "Motor Akımı", "Motor rated current", Icons.Outlined.SettingsInputComponent),
     COMP("comp", "Kompanzasyon", "Power factor (cos φ)", Icons.Outlined.ElectricMeter),
     EARTH("earth", "Topraklama", "Earthing / Zs", Icons.Outlined.Grass),
+    CONVERT("convert", "Birim Çevirici", "kW↔HP, AWG, renk kodu", Icons.Outlined.SwapHoriz),
     FAULT("fault", "ABB Arıza Kodları", "ACS580 / ACS880", Icons.Outlined.Memory),
     SAP("sap", "SAP PM", "İşlem kodu kopya kâğıdı", Icons.Outlined.ListAlt),
 }
@@ -76,6 +78,7 @@ fun App() {
                 composable(Tool.MOTOR.route) { MotorScreen() }
                 composable(Tool.COMP.route) { CompensationScreen() }
                 composable(Tool.EARTH.route) { EarthingScreen() }
+                composable(Tool.CONVERT.route) { ConverterScreen() }
                 composable(Tool.FAULT.route) { FaultCodeScreen() }
                 composable(Tool.SAP.route) { SapScreen() }
             }
