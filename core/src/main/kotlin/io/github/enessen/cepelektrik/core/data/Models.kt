@@ -67,3 +67,17 @@ data class Cause(
     val fix: String,
     val source: String,
 )
+
+/** İşaretlenebilir kontrol listeleri (LOTO, pano bakımı vb.). */
+@Serializable
+data class ChecklistBook(val lists: List<Checklist>)
+
+@Serializable
+data class Checklist(
+    val id: String,
+    val title: String,
+    val titleEn: String,
+    val source: String,
+    val note: String = "",
+    val items: List<String>,
+)

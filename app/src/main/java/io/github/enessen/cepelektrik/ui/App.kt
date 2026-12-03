@@ -26,6 +26,7 @@ import androidx.compose.material.icons.outlined.Book
 import androidx.compose.material.icons.outlined.Build
 import androidx.compose.material.icons.outlined.Cable
 import androidx.compose.material.icons.outlined.Calculate
+import androidx.compose.material.icons.outlined.Checklist
 import androidx.compose.material.icons.outlined.Close
 import androidx.compose.material.icons.outlined.ElectricMeter
 import androidx.compose.material.icons.outlined.FlashOn
@@ -105,6 +106,7 @@ enum class Tool(
     FAULT("fault", "ABB Arıza Kodları", "ACS580 / ACS880", Icons.Outlined.ReportProblem, Category.MOTOR),
     ANALOG("analog", "4–20 mA Ölçek", "Scaling, PLC raw, NE 43", Icons.Outlined.Sensors, Category.AUTOMATION),
     INSULATION("insulation", "İzolasyon Direnci", "Megger: PI, DAR, 40 °C düzeltme", Icons.Outlined.Shield, Category.MAINTENANCE),
+    CHECKLIST("checklist", "Kontrol Listeleri", "LOTO, 5 kural, pano bakım", Icons.Outlined.Checklist, Category.MAINTENANCE),
     SAP("sap", "SAP PM", "İşlem kodu kopya kâğıdı", Icons.Outlined.Inventory2, Category.MAINTENANCE),
     CONVERT("convert", "Birim Çevirici", "kW↔HP, AWG, renk kodu", Icons.Outlined.SwapHoriz, Category.REFERENCE),
     REF("ref", "IP / IK / Renkler", "Koruma sınıfı, kablo renkleri", Icons.Outlined.Palette, Category.REFERENCE),
@@ -196,6 +198,7 @@ fun App() {
                     tool(Tool.FAULT) { FaultCodeScreen() }
                     tool(Tool.SAP) { SapScreen() }
                     tool(Tool.INSULATION) { InsulationScreen() }
+                    tool(Tool.CHECKLIST) { ChecklistScreen() }
                 }
             }
         }
