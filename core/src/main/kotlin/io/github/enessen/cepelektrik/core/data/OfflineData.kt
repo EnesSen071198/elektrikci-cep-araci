@@ -20,6 +20,17 @@ object OfflineData {
 
     val checklists: ChecklistBook by lazy { json.decodeFromString(read("/data/checklists.json")) }
 
+    val driveParams: ParamGuide by lazy { json.decodeFromString(read("/data/abb_parameters.json")) }
+
+    /** Parametre no, İngilizce veya Türkçe adda arar. */
+    fun searchParams(query: String): List<ParamStep> {
+        val q = query.trim().normalize()
+        if (q.isEmpty()) return driveParams.steps
+        return driveParams.steps.map { s ->
+            s.copy(params = s.params.filter { p -> listOf(p.id, p.name, p.nameTr, p.hint).any { it.normalize().contains(q) } })
+        }.filter { it.params.isNotEmpty() }
+    }
+
     val motorTroubleshoot: TroubleGuide by lazy { json.decodeFromString(read("/data/motor_troubleshoot.json")) }
 
     /** Kod, isim veya açıklamada arar; büyük/küçük harf ve Türkçe karakter duyarsız. */
