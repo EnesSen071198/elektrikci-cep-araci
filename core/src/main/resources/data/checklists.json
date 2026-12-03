@@ -1,0 +1,72 @@
+{
+  "lists": [
+    {
+      "id": "bes-kural",
+      "title": "5 güvenlik kuralı (gerilimsiz çalışma)",
+      "titleEn": "Five safety rules (dead working)",
+      "source": "EN 50110-1 (TS EN 50110-1), madde 6.2: Elektrik tesislerinin işletilmesi",
+      "note": "Sıra değiştirilmez. Kurallar işe başlamadan önce bu sırayla, iş bitince ters sırayla uygulanır.",
+      "items": [
+        "Ayır: devreyi tüm beslemelerden tamamen ayır (geri besleme, jeneratör, UPS ve kondansatör dahil)",
+        "Tekrar devreye girmeye karşı emniyete al: kilitle, etiketle, sigortaları çıkar",
+        "Gerilim olmadığını doğrula: tüm kutuplarda, uygun ve önceden test edilmiş ölçü aletiyle",
+        "Topraklama ve kısa devre yap (AG'de risk varsa, YG'de her zaman)",
+        "Yakındaki gerilim altındaki bölümlerin üstünü ört veya erişimi engelle"
+      ]
+    },
+    {
+      "id": "loto",
+      "title": "Kilitleme-etiketleme (LOTO) uygulaması",
+      "titleEn": "Lockout-Tagout procedure",
+      "source": "OSHA 29 CFR 1910.147 (d) ve (e): Enerji kontrolü uygulama ve kaldırma sırası",
+      "note": "Fabrikanın kendi LOTO prosedürü varsa önce o geçerlidir. Her çalışan kendi kilidini takar.",
+      "items": [
+        "Hazırlık: makinedeki tüm enerji türlerini belirle (elektrik, pnömatik, hidrolik, yay, yerçekimi, ısı)",
+        "Etkilenecek çalışanları ve operatörü bilgilendir",
+        "Makineyi normal durdurma yöntemiyle durdur",
+        "Tüm enerji ayırıcılarını aç ve izole et (şalter, vana)",
+        "Her ayırıcıya kişisel kilit ve üzerinde isim/tarih olan etiket tak",
+        "Depolanmış enerjiyi boşalt: kondansatör deşarjı, basınç tahliyesi, askıdaki yükü indir",
+        "Doğrula: çalıştırmayı dene (start butonu), sonra butonu tekrar kapalı konuma getir; gerilim yokluğunu ölç",
+        "İş bitince: aletleri topla, koruyucuları tak, personeli makineden uzaklaştır",
+        "Kilidi ve etiketi yalnızca takan kişi söker; ilgilileri bilgilendir ve enerjiyi ver"
+      ]
+    },
+    {
+      "id": "pano",
+      "title": "AG pano periyodik bakım",
+      "titleEn": "LV panel periodic maintenance",
+      "source": "Saha pratiği; ayrıca üretici bakım kılavuzu ve IEC 61439 tasarım bilgisi",
+      "note": "Termal kamera kontrolü yük altında ve kapak kapalıyken (IR pencereden) yapılır. Diğer işler enerji kesik ve LOTO uygulanmışken yapılır.",
+      "items": [
+        "Termal kamera: bara, klemens ve şalter bağlantılarında sıcak nokta (aynı yükteki fazlar arasında fark)",
+        "Görsel kontrol: yanık izi, renk değişimi, erimiş izolasyon, nem, korozyon",
+        "Toz ve kir temizliği (iletken olmayan fırça, ESD güvenli vakum)",
+        "Bağlantı sıkılığı: üreticinin tork değerinde, tork anahtarıyla",
+        "Kontaktör kontak aşınması ve bobin sesi",
+        "Pano fanı ve filtresi: çalışıyor mu, filtre tıkalı mı",
+        "Kapı contası, kablo rakorları ve IP sınıfı korunuyor mu",
+        "Koruma topraklama (PE) bağlantıları ve kapı topraklama örgüsü",
+        "Kaçak akım rölesi (RCD) test butonu çalışıyor mu",
+        "Etiketler, tek hat şeması ve pano içi şema güncel mi"
+      ]
+    },
+    {
+      "id": "motor-devreye",
+      "title": "Motor devreye alma öncesi",
+      "titleEn": "Motor pre-commissioning",
+      "source": "Saha pratiği; IEEE 43-2013 (izolasyon testi)",
+      "items": [
+        "Etiket verileri ile şebeke gerilimi ve frekansı uyumlu",
+        "Klemens köprüleri (yıldız / üçgen) etikete göre doğru",
+        "İzolasyon direnci ölçüldü ve uygun ('İzolasyon Direnci' aracı)",
+        "Motor gövdesi ve kablo ekranı topraklandı",
+        "Termik / motor koruma ayarı etiket akımına göre yapıldı",
+        "Kaplin hizası ve ayak cıvataları kontrol edildi",
+        "Rulmanlar yağlandı (uzun süre depoda kaldıysa)",
+        "Dönüş yönü yüksüz ve kısa bir çalıştırmayla doğrulandı",
+        "İlk çalışmada üç faz akımı ölçüldü ve kayıt altına alındı"
+      ]
+    }
+  ]
+}

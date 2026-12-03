@@ -18,6 +18,8 @@ object OfflineData {
 
     val sapPm: SapCheatSheet by lazy { json.decodeFromString(read("/data/sap_pm.json")) }
 
+    val checklists: ChecklistBook by lazy { json.decodeFromString(read("/data/checklists.json")) }
+
     val motorTroubleshoot: TroubleGuide by lazy { json.decodeFromString(read("/data/motor_troubleshoot.json")) }
 
     /** Kod, isim veya açıklamada arar; büyük/küçük harf ve Türkçe karakter duyarsız. */
