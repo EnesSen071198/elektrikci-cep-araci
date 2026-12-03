@@ -20,6 +20,7 @@ fun SettingsScreen() = ScreenColumn {
     }
     HorizontalDivider()
     Text(tx("Hakkında"), style = MaterialTheme.typography.titleMedium)
+    Note(DISCLAIMER, warning = true)
     Note(
         "Elektrikçi Cep, saha elektrik / otomasyon mühendisleri için offline ön boyutlandırma ve hızlı başvuru aracıdır. " +
             "İnternet izni yoktur, veri toplamaz. Hesaplar proje onayı, ölçüm ve yetkili mühendis kararı yerine geçmez.",

@@ -14,8 +14,21 @@ android {
         applicationId = "io.github.enessen071198.elektrikcicep"
         minSdk = 24
         targetSdk = 36
-        versionCode = 1
-        versionName = "0.1.0"
+        versionCode = (System.getenv("VERSION_CODE") ?: "1").toInt()
+        versionName = "1.0.0"
+    }
+
+    // Release imzası: anahtar repoya girmez. CI'da GitHub Secrets'tan, yerelde ortam değişkenlerinden okunur.
+    val storeFilePath = System.getenv("SIGNING_STORE_FILE")
+    signingConfigs {
+        if (storeFilePath != null) {
+            create("release") {
+                storeFile = file(storeFilePath)
+                storePassword = System.getenv("SIGNING_STORE_PASSWORD")
+                keyAlias = System.getenv("SIGNING_KEY_ALIAS")
+                keyPassword = System.getenv("SIGNING_KEY_PASSWORD")
+            }
+        }
     }
 
     buildTypes {
@@ -23,7 +36,7 @@ android {
             isMinifyEnabled = true
             isShrinkResources = true
             proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
-            // Play yüklemesi için imzalama anahtarı keystore.properties ile eklenecek (repoya girmez).
+            if (storeFilePath != null) signingConfig = signingConfigs.getByName("release")
         }
     }
     compileOptions {
