@@ -81,7 +81,10 @@ fun <T> ChoiceRow(label: String, options: List<T>, selected: T, text: (T) -> Str
 @Composable
 fun ResultCard(title: String, lines: List<Pair<String, String>>) {
     Card(
-        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.secondaryContainer),
+        colors = CardDefaults.cardColors(
+            containerColor = MaterialTheme.colorScheme.primaryContainer,
+            contentColor = MaterialTheme.colorScheme.onPrimaryContainer,
+        ),
         modifier = Modifier.fillMaxWidth(),
     ) {
         Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
@@ -137,7 +140,7 @@ inline fun <R> safeCalc(block: () -> R): Result<R> = runCatching(block)
 @Composable
 fun FormulaCard(ref: io.github.enessen.cepelektrik.core.calc.CalcReference) {
     Card(
-        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceVariant),
+        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainerLow),
         modifier = Modifier.fillMaxWidth(),
     ) {
         Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
